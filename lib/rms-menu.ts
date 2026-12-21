@@ -376,7 +376,7 @@ export async function getRestaurantMenu(): Promise<RMSMenuData> {
         Accept: "application/json",
       },
       cache: "no-store", // Always fetch live so console additions reflect immediately
-      signal: AbortSignal.timeout(8000), // 8s timeout guard
+      signal: AbortSignal.timeout(3500), // 3.5s timeout guard so health checks never stall
     });
 
     if (res.ok) {

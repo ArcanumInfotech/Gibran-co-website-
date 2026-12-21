@@ -1,16 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 import { EASE_EDITORIAL, SplitText, usePrefersReducedMotion } from "@/components/motion-primitives";
-import { PlayIcon } from "@/components/icons";
 
-const counterStats = [
-  { value: 12, suffix: "", label: "Years of Service" },
-  { value: 40, suffix: "+", label: "Seasonal Dishes" },
-  { value: 18, suffix: "", label: "Cellar Wines" },
+const featuredMoodDishes = [
+  {
+    src: "/assets/gallery/dishes/shish-taouk.jpg",
+    name: "Shish Taouk",
+  },
+  {
+    src: "/assets/gallery/dishes/hummus.jpg",
+    name: "Hummus",
+  },
+  {
+    src: "/assets/gallery/dishes/kibbeh.jpg",
+    name: "Kibbeh",
+  },
 ];
 
 export function MoodSection() {
@@ -102,20 +110,20 @@ export function MoodSection() {
               </button> */}
             </motion.div>
 
-            {/* Animated stat counters */}
-            <motion.dl
-              className="grid max-w-lg grid-cols-3 gap-3 sm:gap-6 border-t border-white/10 pt-6 sm:pt-8"
-              initial="hidden"
-              whileInView="show"
+            {/* 3 Featured Dish Photos */}
+            <motion.div
+              className="grid max-w-xl grid-cols-3 gap-3 sm:gap-4 border-t border-white/10 pt-6 sm:pt-8"
+              initial={reduced ? undefined : "hidden"}
+              whileInView={reduced ? undefined : "show"}
               viewport={{ once: true, margin: "-60px" }}
               variants={{
                 hidden: {},
-                show: { transition: { staggerChildren: 0.12, delayChildren: 0.7 } },
+                show: { transition: { staggerChildren: 0.12, delayChildren: 0.5 } },
               }}
             >
-              {counterStats.map((stat) => (
+              {featuredMoodDishes.map((dish) => (
                 <motion.div
-                  key={stat.label}
+                  key={dish.name}
                   variants={{
                     hidden: { opacity: 0, y: 20 },
                     show: {
@@ -124,20 +132,25 @@ export function MoodSection() {
                       transition: { duration: 0.7, ease: EASE_EDITORIAL },
                     },
                   }}
+                  className="group overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md transition-colors hover:border-warmGold/40"
                 >
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd>
-                    <span className="block font-sans text-2xl sm:text-4xl font-medium text-warmGold tabular-nums [font-variant-numeric:lining-nums]">
-                      <Counter to={stat.value} reduced={reduced} />
-                      {stat.suffix}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src={dish.src}
+                      alt={dish.name}
+                      fill
+                      sizes="(max-width: 640px) 33vw, 180px"
+                      className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="px-2.5 py-2 text-center">
+                    <span className="block font-serif text-xs sm:text-sm font-medium text-white truncate">
+                      {dish.name}
                     </span>
-                    <span className="mt-1 block text-[9.5px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#9FA89D]">
-                      {stat.label}
-                    </span>
-                  </dd>
+                  </div>
                 </motion.div>
               ))}
-            </motion.dl>
+            </motion.div>
           </div>
 
           {/* Floating quote card — drifts against the scroll */}
@@ -165,38 +178,4 @@ export function MoodSection() {
       </div>
     </section>
   );
-}
-
-/**
- * Counts up to `to` the first time it scrolls into view.
- * Reduced-motion users get the final value immediately.
- */
-function Counter({ to, reduced }: { to: number; reduced: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (reduced) {
-      setValue(to);
-      return;
-    }
-    if (!inView) return;
-
-    let frame = 0;
-    const duration = 1600;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
-      setValue(Math.round(to * eased));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, reduced, to]);
-
-  return <span ref={ref}>{value}</span>;
 }
