@@ -114,15 +114,8 @@ export function Footer() {
 
         <div className="mt-12 flex w-full flex-col items-center justify-between border-t border-white/10 pt-6 text-[11px] text-white/40 sm:flex-row">
           <p>© {new Date().getFullYear()} GIBRAN &amp; CO. All Rights Reserved.</p>
-          <div className="mt-2 flex items-center gap-3 sm:mt-0">
-            <span>Designed with passion for exceptional hospitality.</span>
-            <span>•</span>
-            <Link
-              href="/admin"
-              className="text-white/40 transition-colors hover:text-warmGold"
-            >
-              Admin Portal
-            </Link>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3 sm:mt-0">
+            <span>Part of Platinum Hospitality Management • Lulu Island, Abu Dhabi</span>
           </div>
         </div>
       </div>

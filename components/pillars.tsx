@@ -193,8 +193,8 @@ export function Pillars() {
             </h3>
 
             <p className="text-xs sm:text-sm font-light text-oliveMuted leading-relaxed px-2 sm:px-0">
-              Our signature Levantine warmth, paired with distinctive architectural
-              elegance at Lulu Island, Abu Dhabi.
+              The island location is an important part of the restaurant&apos;s character,
+              offering guests a different setting in which to enjoy Lebanese food and hospitality.
             </p>
           </motion.div>
 

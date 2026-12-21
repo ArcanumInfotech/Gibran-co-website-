@@ -5,14 +5,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { OliveBranchBotanical } from "@/components/olive-branch-botanical";
 import { EASE_EDITORIAL, usePrefersReducedMotion } from "@/components/motion-primitives";
-import { pillars, restaurantLocations } from "@/lib/data";
+import { corporateProfile, restaurantLocations } from "@/lib/data";
 import {
-  iconMap,
   PinIcon,
   ClockIcon,
   PhoneIcon,
   ArrowRightIcon,
-  NavigationIcon,
 } from "@/components/icons";
 
 export function AboutView() {
@@ -84,7 +82,8 @@ export function AboutView() {
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg font-light leading-relaxed text-[#FAF7F0]/85 tracking-wide max-w-xl">
-              Gibran &amp; Co. is a modern Lebanese deli built around the pleasure of feeding people well. An open kitchen, a generous table, and the instinct to pull up another chair.
+              Gibran &amp; Co. is a contemporary Lebanese restaurant opening on Lulu Island, Abu Dhabi,
+              under {corporateProfile.management} and the management of {corporateProfile.managingDirector}.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -193,41 +192,91 @@ export function AboutView() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          3. BRAND PILLARS
+          3. VISION, MISSION & CORE VALUES (CORPORATE PROFILE)
       ───────────────────────────────────────────────────────────── */}
       <section className="relative border-y border-[#ECE7DC] bg-[#F6F2E8]/60 py-20 lg:py-24">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12">
-          <div className="mx-auto max-w-2xl text-center space-y-3">
-            <div className="inline-flex items-center justify-center gap-3">
-              <span className="h-px w-8 bg-warmGold" />
-              <span className="eyebrow !text-warmGold">Our Pillars</span>
-              <span className="h-px w-8 bg-warmGold" />
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 space-y-14">
+          {/* Vision & Mission */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            <div className="rounded-3xl border border-[#ECE7DC] bg-[#FAF7F0] p-7 sm:p-9 space-y-3 shadow-sm">
+              <span className="eyebrow !text-warmGold block">Our Vision</span>
+              <p className="font-serif text-lg sm:text-xl font-normal leading-relaxed text-oliveDark">
+                {corporateProfile.vision}
+              </p>
             </div>
-            <h3 className="font-serif text-2xl sm:text-4xl font-normal text-oliveDark">
-              The Cornerstones of Our Hospitality
-            </h3>
+            <div className="rounded-3xl border border-[#ECE7DC] bg-[#FAF7F0] p-7 sm:p-9 space-y-3 shadow-sm">
+              <span className="eyebrow !text-warmGold block">Our Mission</span>
+              <p className="font-serif text-lg sm:text-xl font-normal leading-relaxed text-oliveDark">
+                {corporateProfile.mission}
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4 lg:gap-8">
-            {pillars.map((pillar) => {
-              const Icon = iconMap[pillar.icon];
-              return (
+          {/* 6 Core Values */}
+          <div className="space-y-8">
+            <div className="mx-auto max-w-2xl text-center space-y-3">
+              <div className="inline-flex items-center justify-center gap-3">
+                <span className="h-px w-8 bg-warmGold" />
+                <span className="eyebrow !text-warmGold">Core Values</span>
+                <span className="h-px w-8 bg-warmGold" />
+              </div>
+              <h3 className="font-serif text-2xl sm:text-4xl font-normal text-oliveDark">
+                Our Values &amp; Hospitality
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {corporateProfile.values.map((val) => (
                 <article
-                  key={pillar.title}
-                  className="flex flex-col items-center rounded-2xl border border-[#ECE7DC] bg-[#FAF7F0] p-5 text-center shadow-sm transition-all duration-300 hover:border-warmGold/50 hover:-translate-y-1"
+                  key={val.title}
+                  className="rounded-2xl border border-[#ECE7DC] bg-[#FAF7F0] p-6 shadow-sm transition-all duration-300 hover:border-warmGold/50 hover:-translate-y-1"
                 >
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#EAE4D5] text-oliveDark">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h4 className="font-serif text-base sm:text-lg font-semibold text-oliveDark">
-                    {pillar.title}
+                  <h4 className="font-serif text-xl font-semibold text-oliveDark">
+                    {val.title}
                   </h4>
-                  <p className="mt-1 text-xs uppercase tracking-wider text-oliveMuted">
-                    {pillar.caption}
+                  <p className="mt-2 text-xs sm:text-sm font-light leading-relaxed text-oliveMuted">
+                    {val.description}
                   </p>
                 </article>
-              );
-            })}
+              ))}
+            </div>
+          </div>
+
+          {/* Management & All-Day Dining Experience */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 pt-4">
+            <div className="lg:col-span-5 rounded-3xl border border-[#ECE7DC] bg-[#182317] p-7 sm:p-9 text-[#FAF7F0] flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <span className="eyebrow !text-warmGold block">Management</span>
+                <h4 className="font-serif text-2xl font-normal text-white">
+                  {corporateProfile.management}
+                </h4>
+                <p className="text-xs sm:text-sm font-light leading-relaxed text-[#BCC6B8]">
+                  Gibran &amp; Co. is part of {corporateProfile.management}, under the management of{" "}
+                  <span className="font-medium text-white">{corporateProfile.managingDirector}</span>.
+                  The restaurant has been developed with a focus on authentic Lebanese cuisine,
+                  distinctive design, quality service and a clear understanding of contemporary dining.
+                </p>
+              </div>
+              <p className="font-serif italic text-sm text-warmGold">
+                Heritage reinterpreted, not reproduced.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {corporateProfile.diningExperience.map((exp) => (
+                <div
+                  key={exp.title}
+                  className="rounded-2xl border border-[#ECE7DC] bg-[#FAF7F0] p-5 sm:p-6 space-y-2"
+                >
+                  <h4 className="font-serif text-lg font-semibold text-oliveDark">
+                    {exp.title}
+                  </h4>
+                  <p className="text-xs font-light leading-relaxed text-oliveMuted">
+                    {exp.description}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -245,8 +294,8 @@ export function AboutView() {
             Visit Us at Lulu Island, Abu Dhabi
           </h3>
           <p className="text-xs sm:text-sm font-light text-oliveMuted leading-relaxed">
-            Our house reflects the cultural soul of Abu Dhabi, designed with natural stone,
-            botanical foliage, and a candlelit courtyard majlis.
+            The island location is an important part of the restaurant&apos;s character,
+            offering guests a different setting in which to enjoy Lebanese food and hospitality.
           </p>
         </div>
 
