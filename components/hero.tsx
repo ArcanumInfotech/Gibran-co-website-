@@ -74,8 +74,8 @@ export function Hero() {
         >
           <video
             ref={videoRef}
-            src="/video/gibran-story.mp4"
-            poster="/assets/gallery/gibran-story-poster.jpg"
+            src="/video/hero-video.mp4?v=2"
+            poster="/assets/gallery/hero-video-poster.jpg?v=2"
             autoPlay
             loop
             muted

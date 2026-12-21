@@ -240,16 +240,15 @@ export function TasteTheDifference() {
               transition={{ duration: 0.9, ease: EASE_EDITORIAL }}
               className="relative w-full max-w-lg select-none"
             >
-              {/* Artisanal soup bowl still image */}
-              <div className="relative aspect-[491/508] w-full">
+              {/* Culinary feature image */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#ECE7DC] shadow-xl">
                 <Image
-                  src="/images/pea-soup.png"
-                  alt="Artisanal ceramic bowl of velvety green pea and herb soup with cream swirl, pumpkin seeds and microgreens"
-                  width={491}
-                  height={508}
+                  src="/images/taste-feature.jpg"
+                  alt="Gibran & Co. signature Levantine salad platter with spiced beef shawarma, crispy shoestring potatoes, pomegranate jewels, and tahini drizzle"
+                  fill
                   sizes="(min-width: 1024px) 32rem, 100vw"
                   priority
-                  className="relative z-10 h-full w-full object-contain pointer-events-none select-none"
+                  className="relative z-10 h-full w-full object-cover pointer-events-none select-none"
                 />
               </div>
 
