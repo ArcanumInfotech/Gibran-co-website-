@@ -133,7 +133,7 @@ export function GalleryView() {
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 sm:gap-8 lg:gap-12"
         >
           <AnimatePresence mode="popLayout">
-            {paginatedItems.map((item) => (
+            {paginatedItems.map((item, idx) => (
               <motion.article
                 key={item.id}
                 layout
@@ -150,6 +150,7 @@ export function GalleryView() {
                     src={item.src}
                     alt={item.headline}
                     fill
+                    priority={idx < 3}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
