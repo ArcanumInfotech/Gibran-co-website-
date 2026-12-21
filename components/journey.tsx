@@ -53,8 +53,8 @@ export function Journey() {
 
           {/* Desktop scrim: smoothly melts the video's left edge into the text column */}
           <div className="absolute inset-0 z-10 hidden w-full bg-gradient-to-r from-[#181D17] via-[#181D17]/85 to-transparent lg:block lg:w-1/2" />
-          {/* Mobile scrim: soft top/bottom gradient so video remains vivid while keeping copy & controls legible */}
-          <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#181D17]/65 via-[#181D17]/20 to-[#181D17]/75 lg:hidden" />
+          {/* Mobile scrim: dark top gradient so top-aligned copy & controls are crisp and legible */}
+          <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#181D17]/90 via-[#181D17]/45 to-[#181D17]/75 lg:hidden" />
           {/* `inset-x-0 bottom-0`, not `inset-0 … bottom-0`: with top, height
               and bottom all set, `bottom` is ignored and the fade would sit at
               the top of the plate. */}
@@ -67,8 +67,8 @@ export function Journey() {
           />
         </div>
 
-        {/* Header clearance, then centre the copy in what remains. */}
-        <div className="relative z-10 flex h-full items-center pb-10 pt-[var(--header-h)]">
+        {/* Header clearance: top-aligned on mobile (over dark scrim), centered on desktop */}
+        <div className="relative z-10 flex h-full items-start pt-[calc(var(--header-h)+1.25rem)] pb-10 lg:items-center lg:pt-[var(--header-h)]">
           <div className="shell w-full">
             <div className="max-w-xl space-y-6 lg:space-y-7">
               {/* Copy block — all slides share one grid cell so swapping
