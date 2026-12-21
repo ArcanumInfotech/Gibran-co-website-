@@ -1,150 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { useAtmosphereAudio } from "./use-atmosphere-audio";
+import { AtmosphereModal } from "./atmosphere-modal";
 
 export function AtmospherePlayer() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(28); // 28s as shown in reference: 0:00 / 0:28
-  const [isMuted, setIsMuted] = useState(false);
+  const {
+    isPlaying,
+    currentTime,
+    duration,
+    isMuted,
+    setCurrentTime,
+    setIsMuted,
+    togglePlay,
+  } = useAtmosphereAudio();
   const [isExpanded, setIsExpanded] = useState(false);
-
-  // Web Audio Context for authentic relaxing kitchen & ambient acoustic warmth
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const nodesRef = useRef<{
-    gainNode: GainNode | null;
-    oscillators: OscillatorNode[];
-    noiseNode: AudioBufferSourceNode | null;
-  }>({
-    gainNode: null,
-    oscillators: [],
-    noiseNode: null,
-  });
-
-  const startAudio = () => {
-    try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!audioCtxRef.current) {
-        audioCtxRef.current = new AudioCtx();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === "suspended") {
-        ctx.resume();
-      }
-
-      // Master Gain
-      const masterGain = ctx.createGain();
-      masterGain.gain.setValueAtTime(isMuted ? 0 : 0.08, ctx.currentTime);
-      masterGain.connect(ctx.destination);
-      nodesRef.current.gainNode = masterGain;
-
-      // Warm acoustic ambient chord (F# - C# - A# - F for serene culinary elegance)
-      const frequencies = [185.0, 277.18, 369.99, 466.16];
-      const oscs: OscillatorNode[] = [];
-
-      frequencies.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const oscGain = ctx.createGain();
-        osc.type = idx === 0 ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        oscGain.gain.setValueAtTime(0.02 / (idx + 1), ctx.currentTime);
-        osc.connect(oscGain);
-        oscGain.connect(masterGain);
-        osc.start();
-        oscs.push(osc);
-      });
-
-      // Subtle gentle fireplace / sizzling warmth texture
-      const bufferSize = ctx.sampleRate * 2;
-      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        output[i] = (Math.random() * 2 - 1) * 0.006;
-      }
-      const whiteNoise = ctx.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-      whiteNoise.loop = true;
-
-      // Filter noise for warm woodfire crackle
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(1400, ctx.currentTime);
-      filter.Q.setValueAtTime(2.5, ctx.currentTime);
-
-      whiteNoise.connect(filter);
-      filter.connect(masterGain);
-      whiteNoise.start();
-
-      nodesRef.current.oscillators = oscs;
-      nodesRef.current.noiseNode = whiteNoise;
-    } catch {
-      // Audio autoplay gracefully handled
-    }
-  };
-
-  const stopAudio = () => {
-    try {
-      nodesRef.current.oscillators.forEach((osc) => {
-        try {
-          osc.stop();
-          osc.disconnect();
-        } catch {}
-      });
-      nodesRef.current.oscillators = [];
-      if (nodesRef.current.noiseNode) {
-        try {
-          nodesRef.current.noiseNode.stop();
-          nodesRef.current.noiseNode.disconnect();
-        } catch {}
-        nodesRef.current.noiseNode = null;
-      }
-    } catch {}
-  };
-
-  const togglePlay = () => {
-    if (isPlaying) {
-      stopAudio();
-      setIsPlaying(false);
-    } else {
-      startAudio();
-      setIsPlaying(true);
-    }
-  };
-
-  // Timer loop
-  useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (isPlaying) {
-      interval = setInterval(() => {
-        setCurrentTime((prev) => {
-          if (prev >= duration) {
-            return 0;
-          }
-          return prev + 1;
-        });
-      }, 1000);
-    }
-    return () => clearInterval(interval);
-  }, [isPlaying, duration]);
-
-  useEffect(() => {
-    if (nodesRef.current.gainNode && audioCtxRef.current) {
-      nodesRef.current.gainNode.gain.setValueAtTime(
-        isMuted ? 0 : 0.08,
-        audioCtxRef.current.currentTime
-      );
-    }
-  }, [isMuted]);
-
-  useEffect(() => {
-    return () => {
-      stopAudio();
-      if (audioCtxRef.current) {
-        audioCtxRef.current.close().catch(() => {});
-      }
-    };
-  }, []);
 
   const formatTime = (secs: number) => {
     const m = Math.floor(secs / 60);
@@ -250,74 +120,12 @@ export function AtmospherePlayer() {
       </div>
 
       {/* Ambient Soundscape Overlay */}
-      <AnimatePresence>
-        {isExpanded && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              className="relative w-full max-w-lg rounded-3xl border border-white/10 bg-[#161D15] p-8 text-center text-white shadow-2xl"
-            >
-              <button
-                type="button"
-                onClick={() => setIsExpanded(false)}
-                className="absolute right-5 top-5 rounded-full p-2 text-white/60 hover:bg-white/10 hover:text-white transition-colors"
-              >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#C5A880]">
-                Atmospheric Soundscape
-              </span>
-              <h3 className="font-serif text-3xl font-normal text-white mt-2">
-                The Kitchen Artistry
-              </h3>
-              <p className="mt-3 text-xs leading-relaxed text-white/70">
-                Immerse yourself in the ambient harmony of our kitchen: the quiet sizzle of olive wood embers, copper rakwehs, and gentle courtyard melodies designed for an unhurried dining experience.
-              </p>
-
-              <div className="my-8 flex items-center justify-center gap-1.5 h-12">
-                {[...Array(24)].map((_, i) => (
-                  <motion.span
-                    key={i}
-                    animate={
-                      isPlaying
-                        ? {
-                            height: [8, 16 + (i % 6) * 5, 10, 24 + ((i * 3) % 12), 8],
-                          }
-                        : { height: 6 }
-                    }
-                    transition={{
-                      repeat: Infinity,
-                      duration: 1.2 + (i % 5) * 0.2,
-                      ease: "easeInOut",
-                    }}
-                    className="w-1 rounded-full bg-[#C5A880]"
-                  />
-                ))}
-              </div>
-
-              <div className="flex items-center justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#181F17] hover:bg-[#C5A880] hover:text-white transition-all"
-                >
-                  {isPlaying ? "Pause Soundscape" : "Play Soundscape"}
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AtmosphereModal
+        isExpanded={isExpanded}
+        isPlaying={isPlaying}
+        onClose={() => setIsExpanded(false)}
+        onTogglePlay={togglePlay}
+      />
     </>
   );
 }

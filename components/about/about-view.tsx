@@ -5,13 +5,10 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { OliveBranchBotanical } from "@/components/olive-branch-botanical";
 import { EASE_EDITORIAL, usePrefersReducedMotion } from "@/components/motion-primitives";
-import { corporateProfile, restaurantLocations } from "@/lib/data";
-import {
-  PinIcon,
-  ClockIcon,
-  PhoneIcon,
-  ArrowRightIcon,
-} from "@/components/icons";
+import { corporateProfile } from "@/lib/data";
+import { ArrowRightIcon } from "@/components/icons";
+import { AboutValuesSection } from "./about-values-section";
+import { AboutDestinationSection } from "./about-destination-section";
 
 export function AboutView() {
   const reduced = usePrefersReducedMotion();
@@ -195,160 +192,11 @@ export function AboutView() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          3. VISION, MISSION & CORE VALUES (CORPORATE PROFILE)
-      ───────────────────────────────────────────────────────────── */}
-      <section className="relative border-y border-[#ECE7DC] bg-[#F6F2E8]/60 py-20 lg:py-24">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 space-y-14">
-          {/* Vision & Mission */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-            <div className="rounded-3xl border border-[#ECE7DC] bg-[#FAF7F0] p-7 sm:p-9 space-y-3 shadow-sm">
-              <span className="eyebrow !text-warmGold block">Our Vision</span>
-              <p className="font-serif text-lg sm:text-xl font-normal leading-relaxed text-oliveDark">
-                {corporateProfile.vision}
-              </p>
-            </div>
-            <div className="rounded-3xl border border-[#ECE7DC] bg-[#FAF7F0] p-7 sm:p-9 space-y-3 shadow-sm">
-              <span className="eyebrow !text-warmGold block">Our Mission</span>
-              <p className="font-serif text-lg sm:text-xl font-normal leading-relaxed text-oliveDark">
-                {corporateProfile.mission}
-              </p>
-            </div>
-          </div>
+      {/* 3. VISION, MISSION & CORE VALUES (CORPORATE PROFILE) */}
+      <AboutValuesSection />
 
-          {/* 6 Core Values */}
-          <div className="space-y-8">
-            <div className="mx-auto max-w-2xl text-center space-y-3">
-              <div className="inline-flex items-center justify-center gap-3">
-                <span className="h-px w-8 bg-warmGold" />
-                <span className="eyebrow !text-warmGold">Core Values</span>
-                <span className="h-px w-8 bg-warmGold" />
-              </div>
-              <h3 className="font-serif text-2xl sm:text-4xl font-normal text-oliveDark">
-                Our Values &amp; Hospitality
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-              {corporateProfile.values.map((val) => (
-                <article
-                  key={val.title}
-                  className="rounded-2xl border border-[#ECE7DC] bg-[#FAF7F0] p-6 shadow-sm transition-all duration-300 hover:border-warmGold/50 hover:-translate-y-1"
-                >
-                  <h4 className="font-serif text-xl font-semibold text-oliveDark">
-                    {val.title}
-                  </h4>
-                  <p className="mt-2 text-xs sm:text-sm font-light leading-relaxed text-oliveMuted">
-                    {val.description}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          {/* Management & All-Day Dining Experience */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 pt-4">
-            <div className="lg:col-span-5 rounded-3xl border border-[#ECE7DC] bg-[#182317] p-7 sm:p-9 text-[#FAF7F0] flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <span className="eyebrow !text-warmGold block">Management</span>
-                <h4 className="font-serif text-2xl font-normal text-white">
-                  {corporateProfile.management}
-                </h4>
-                <p className="text-xs sm:text-sm font-light leading-relaxed text-[#BCC6B8]">
-                  Gibran &amp; Co. is part of {corporateProfile.management}, under the management of{" "}
-                  <span className="font-medium text-white">{corporateProfile.managingDirector}</span>.
-                  The restaurant has been developed with a focus on authentic Lebanese cuisine,
-                  distinctive design, quality service and a clear understanding of contemporary dining.
-                </p>
-              </div>
-              <p className="font-serif italic text-sm text-warmGold">
-                Heritage reinterpreted, not reproduced.
-              </p>
-            </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {corporateProfile.diningExperience.map((exp) => (
-                <div
-                  key={exp.title}
-                  className="rounded-2xl border border-[#ECE7DC] bg-[#FAF7F0] p-5 sm:p-6 space-y-2"
-                >
-                  <h4 className="font-serif text-lg font-semibold text-oliveDark">
-                    {exp.title}
-                  </h4>
-                  <p className="text-xs font-light leading-relaxed text-oliveMuted">
-                    {exp.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          4. OUR HOUSE & LOCATION
-      ───────────────────────────────────────────────────────────── */}
-      <section className="relative py-20 lg:py-28 px-6 sm:px-8 lg:px-12 max-w-6xl mx-auto space-y-12">
-        <div className="mx-auto max-w-2xl text-center space-y-3">
-          <div className="inline-flex items-center justify-center gap-2 text-oliveDark">
-            <PinIcon className="h-4 w-4 text-warmGold" />
-            <span className="eyebrow !text-oliveDark">Our Destination</span>
-          </div>
-          <h3 className="font-serif text-2xl sm:text-4xl font-normal text-oliveDark">
-            Visit Us at Lulu Island, Abu Dhabi
-          </h3>
-          <p className="text-xs sm:text-sm font-light text-oliveMuted leading-relaxed">
-            The island location is an important part of the restaurant&apos;s character,
-            offering guests a different setting in which to enjoy Lebanese food and hospitality.
-          </p>
-        </div>
-
-        <div className="mx-auto max-w-lg">
-          {restaurantLocations.map((loc) => (
-            <div
-              key={loc.id}
-              className="flex flex-col justify-between rounded-3xl border border-[#ECE7DC] bg-[#FAF7F0] p-6 sm:p-8 shadow-sm transition-all duration-300 hover:shadow-md hover:border-warmGold/40"
-            >
-              <div className="space-y-4">
-                <span className="eyebrow !text-warmGold block">{loc.city}</span>
-                <h4 className="font-serif text-xl sm:text-2xl font-normal text-oliveDark">
-                  {loc.district}
-                </h4>
-                <p className="text-xs sm:text-sm text-oliveMuted leading-relaxed">
-                  {loc.address}
-                </p>
-
-                <div className="space-y-2 pt-4 border-t border-[#ECE7DC]/80 text-xs text-oliveMuted">
-                  <div className="flex items-center gap-2">
-                    <ClockIcon className="h-3.5 w-3.5 text-warmGold" />
-                    <span>{loc.hours}</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 pt-1">
-                    <a
-                      href={`tel:${loc.phone.replace(/\s+/g, "")}`}
-                      aria-label="Call Concierge"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-warmGold/40 bg-white text-warmGold transition-colors hover:bg-warmGold hover:text-white"
-                    >
-                      <PhoneIcon className="h-3.5 w-3.5" />
-                    </a>
-                    <span className="text-xs text-oliveMuted">Call Concierge</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-6">
-                <Link
-                  href="/reservation"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-forestDark py-3 text-xs uppercase tracking-wider text-[#FAF7F0] transition-colors duration-300 hover:bg-forestDark/80"
-                >
-                  Reserve a Table
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-warmGold" />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* 4. OUR HOUSE & LOCATION */}
+      <AboutDestinationSection />
     </div>
   );
 }

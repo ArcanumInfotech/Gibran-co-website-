@@ -198,7 +198,7 @@ export function ReservationView() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         {/* High-res static image backdrop */}
         <Image
-          src="/images/reservation-dining.jpg"
+          src="/images/reservation-bg-poster.jpg"
           alt="Gibran & Co. candlelit fine dining room"
           fill
           priority
@@ -209,8 +209,8 @@ export function ReservationView() {
         {/* Ambient video that plays seamlessly in the background */}
         <video
           ref={videoRef}
-          src="/video/gemini_generated_video_5d903c52.mp4"
-          poster="/images/reservation-dining.jpg"
+          src="/video/reservation-bg.mp4"
+          poster="/images/reservation-bg-poster.jpg"
           autoPlay
           loop
           muted
@@ -218,7 +218,7 @@ export function ReservationView() {
           preload="auto"
           onPlay={() => setIsPlayingBgVideo(true)}
           onPause={() => setIsPlayingBgVideo(false)}
-          className="absolute inset-0 h-full w-full object-cover object-right lg:object-center transition-opacity duration-700 ease-in-out opacity-100"
+          className="absolute inset-0 h-full w-full object-cover object-right lg:object-center transform-gpu [backface-visibility:hidden] transition-opacity duration-700 ease-in-out opacity-100"
         />
 
         {/* Sophisticated dark olive gradient mask matching the reference image */}

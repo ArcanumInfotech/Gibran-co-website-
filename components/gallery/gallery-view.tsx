@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { galleryItems, GalleryItem } from "@/lib/gallery-data";
+import { GalleryPagination } from "./gallery-pagination";
+import { GalleryLightbox } from "./gallery-lightbox";
 
 const categories = [
   { id: "all", label: "All" },
@@ -194,200 +196,25 @@ export function GalleryView() {
         </motion.div>
 
         {/* Pagination Controls */}
-        {totalPages > 1 && (
-          <nav
-            aria-label="Gallery pagination"
-            className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#ECE7DC] pt-8 sm:flex-row"
-          >
-            <p className="text-xs text-[#6E7569]">
-              Showing <span className="font-medium text-[#1C241B]">{startIndex + 1}</span>–
-              <span className="font-medium text-[#1C241B]">
-                {Math.min(startIndex + ITEMS_PER_PAGE, filteredItems.length)}
-              </span>{" "}
-              of <span className="font-medium text-[#1C241B]">{filteredItems.length}</span>
-            </p>
-
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={() => handlePageChange(safePage - 1)}
-                disabled={safePage === 1}
-                className="inline-flex items-center gap-1 rounded-full border border-[#ECE7DC] bg-white/85 px-3.5 py-2 text-xs font-medium text-[#1C241B] transition-colors hover:border-[#6d7835]/50 hover:text-[#6d7835] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
-              >
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.75}>
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-                <span>Prev</span>
-              </button>
-
-              {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
-                const isCurrent = pageNum === safePage;
-                return (
-                  <button
-                    key={pageNum}
-                    type="button"
-                    onClick={() => handlePageChange(pageNum)}
-                    aria-current={isCurrent ? "page" : undefined}
-                    className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-medium transition-all cursor-pointer ${
-                      isCurrent
-                        ? "bg-[#6d7835] text-white shadow-sm shadow-[#6d7835]/30"
-                        : "border border-[#ECE7DC] bg-white/85 text-[#1C241B] hover:border-[#6d7835]/50 hover:text-[#6d7835]"
-                    }`}
-                  >
-                    {pageNum}
-                  </button>
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={() => handlePageChange(safePage + 1)}
-                disabled={safePage === totalPages}
-                className="inline-flex items-center gap-1 rounded-full border border-[#ECE7DC] bg-white/85 px-3.5 py-2 text-xs font-medium text-[#1C241B] transition-colors hover:border-[#6d7835]/50 hover:text-[#6d7835] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
-              >
-                <span>Next</span>
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.75}>
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-          </nav>
-        )}
+        <GalleryPagination
+          safePage={safePage}
+          totalPages={totalPages}
+          startIndex={startIndex}
+          itemsPerPage={ITEMS_PER_PAGE}
+          totalItems={filteredItems.length}
+          onPageChange={handlePageChange}
+        />
       </section>
 
       {/* 3. PURE FULLSCREEN LIGHTBOX (DISTRACTION-FREE) */}
-      <AnimatePresence>
-        {selectedItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 backdrop-blur-sm sm:p-8"
-            onClick={handleClose}
-          >
-            {/* Minimal Header: Counter & Close */}
-            <div
-              className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 py-4 text-white/70 sm:px-6 sm:py-5"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span className="font-mono text-xs tracking-widest text-[#C5A880]">
-                {String(selectedIndex + 1).padStart(2, "0")} /{" "}
-                {String(filteredItems.length).padStart(2, "0")}
-              </span>
-
-              <button
-                type="button"
-                onClick={handleClose}
-                aria-label="Close"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 sm:bg-transparent text-white/70 transition-colors hover:bg-white/20 hover:text-white"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5}>
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Left Nav Arrow */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handlePrev();
-              }}
-              aria-label="Previous image"
-              className="absolute left-2 top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 sm:h-auto sm:w-auto items-center justify-center rounded-full bg-black/40 sm:bg-transparent p-2 text-white/80 transition-colors hover:bg-black/60 hover:text-white sm:left-6"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" strokeWidth={1.5}>
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-
-            {/* Right Nav Arrow */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleNext();
-              }}
-              aria-label="Next image"
-              className="absolute right-2 top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 sm:h-auto sm:w-auto items-center justify-center rounded-full bg-black/40 sm:bg-transparent p-2 text-white/80 transition-colors hover:bg-black/60 hover:text-white sm:right-6"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" strokeWidth={1.5}>
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-
-            {/* Lightbox Media & Clean Title (supports swipe left/right on mobile) */}
-            <motion.div
-              key={selectedItem.id}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.25}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -50 || info.velocity.x < -400) {
-                  handleNext();
-                } else if (info.offset.x > 50 || info.velocity.x > 400) {
-                  handlePrev();
-                }
-              }}
-              onTouchStart={(e) => {
-                const t = e.touches[0];
-                if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
-              }}
-              onTouchEnd={(e) => {
-                const start = touchStartRef.current;
-                const t = e.changedTouches[0];
-                touchStartRef.current = null;
-                if (!start || !t) return;
-                const dx = t.clientX - start.x;
-                const dy = t.clientY - start.y;
-                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-                  if (dx < 0) handleNext();
-                  else handlePrev();
-                }
-              }}
-              className="relative flex max-h-[85vh] max-w-[92vw] sm:max-w-4xl flex-col items-center justify-center px-2 touch-pan-y select-none"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {selectedItem.isVideo && selectedItem.videoSrc ? (
-                <div className="relative max-h-[68vh] sm:max-h-[75vh] w-auto max-w-full overflow-hidden rounded-lg shadow-2xl bg-black">
-                  <video
-                    key={selectedItem.videoSrc}
-                    src={selectedItem.videoSrc}
-                    poster={selectedItem.src}
-                    controls
-                    autoPlay
-                    playsInline
-                    loop
-                    className="max-h-[68vh] sm:max-h-[75vh] w-auto max-w-full rounded-lg object-contain bg-black"
-                  />
-                </div>
-              ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={selectedItem.src}
-                  alt={selectedItem.headline}
-                  draggable={false}
-                  className="max-h-[68vh] sm:max-h-[75vh] w-auto max-w-full rounded object-contain shadow-2xl pointer-events-none"
-                />
-              )}
-
-              <div className="mt-3 sm:mt-4 text-center max-w-xl">
-                <p className="font-serif text-sm sm:text-base font-light text-white/95">
-                  {selectedItem.headline}
-                </p>
-                {selectedItem.desc && (
-                  <p className="mt-1 text-xs text-white/60 font-light leading-relaxed hidden sm:block">
-                    {selectedItem.desc}
-                  </p>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <GalleryLightbox
+        selectedItem={selectedItem}
+        selectedIndex={selectedIndex}
+        totalItems={filteredItems.length}
+        onClose={handleClose}
+        onPrev={handlePrev}
+        onNext={handleNext}
+      />
     </div>
   );
 }

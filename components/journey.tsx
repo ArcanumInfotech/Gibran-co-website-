@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, type MotionValue } from "framer-motion";
+import { useScroll } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
 
@@ -8,8 +8,10 @@ import { journeySlides } from "@/lib/data";
 import { JourneyPlate } from "@/components/journey-plate";
 import { StoryModal } from "@/components/story-modal";
 import { usePrefersReducedMotion } from "@/components/smooth-scroll-provider";
-import { EASE_EDITORIAL, Magnetic } from "@/components/motion-primitives";
-import { ArrowRightIcon, PlayIcon } from "@/components/icons";
+import { Magnetic } from "@/components/motion-primitives";
+import { ArrowRightIcon } from "@/components/icons";
+import { Slide } from "./journey/journey-slide";
+import { JourneyIndicator, useActiveSlide } from "./journey/journey-indicator";
 
 /** Scroll length allotted to each slide, on top of the pinned viewport. */
 const SCROLL_PER_SLIDE_VH = 62;
@@ -129,165 +131,4 @@ export function Journey() {
       />
     </section>
   );
-}
-
-/* ------------------------------------------------------------------ *
- * Slide — masked rise on the way in, masked fall on the way out.
- * The masked element is the direct motion child so variants propagate
- * to it; the plain span inside only carries typography.
- * ------------------------------------------------------------------ */
-function Slide({
-  slide,
-  active,
-  reduced,
-}: {
-  slide: (typeof journeySlides)[number];
-  active: boolean;
-  reduced: boolean;
-}) {
-  if (reduced) {
-    // No scrubbing, no motion: show the opening slide only.
-    return active ? (
-      <div className="[grid-area:1/1]">
-        <SlideCopy slide={slide} />
-      </div>
-    ) : null;
-  }
-
-  return (
-    <motion.div
-      className="[grid-area:1/1]"
-      // Mount hidden so the opening slide rises in on load; `initial={false}`
-      // would skip straight to the target state and lose the entrance.
-      initial="hidden"
-      animate={active ? "show" : "hidden"}
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: 0.07 } },
-      }}
-      aria-hidden={!active}
-      {...(!active ? { inert: true as const } : {})}
-    >
-      <SlideCopy slide={slide} />
-    </motion.div>
-  );
-}
-
-function SlideCopy({ slide }: { slide: (typeof journeySlides)[number] }) {
-  return (
-    <>
-      <MaskLine>
-        <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-warmGold drop-shadow-sm">
-          <span className="inline-block h-px w-8 bg-warmGold" />
-          {slide.eyebrow}
-        </span>
-      </MaskLine>
-
-      <h2 className="font-serif text-3xl sm:text-5xl lg:text-[62px] font-normal leading-[1.18] sm:leading-[1.14] tracking-tight text-[#FAF8F5] drop-shadow-sm">
-        <MaskLine>
-          <span className="block pr-4 sm:pr-8">{slide.line1}</span>
-        </MaskLine>
-        <MaskLine>
-          <span className="block italic font-light text-warmGold pr-4 sm:pr-8">{slide.line2}</span>
-        </MaskLine>
-      </h2>
-
-      <motion.p
-        className="max-w-lg text-sm font-light leading-relaxed tracking-wide text-[#BCC6B8] sm:text-base drop-shadow-sm"
-        variants={{
-          hidden: { opacity: 0, y: 16 },
-          show: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.8, ease: EASE_EDITORIAL },
-          },
-        }}
-      >
-        {slide.body}
-      </motion.p>
-    </>
-  );
-}
-
-/** Overflow-hidden line whose content rises into view on variant change. */
-function MaskLine({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.span
-      className="block overflow-hidden px-[0.6em] -mx-[0.6em] pt-[0.15em] -mt-[0.15em] pb-[0.45em] -mb-[0.45em]"
-      variants={{
-        hidden: { y: "130%", opacity: 0 },
-        show: {
-          y: "0%",
-          opacity: 1,
-          transition: { duration: 0.85, ease: EASE_EDITORIAL },
-        },
-      }}
-    >
-      {children}
-    </motion.span>
-  );
-}
-
-/* ------------------------------------------------------------------ *
- * Indicator — same layout as before, now driven by the active slide.
- * ------------------------------------------------------------------ */
-function JourneyIndicator({
-  active,
-  count,
-  label,
-  progress,
-  reduced,
-}: {
-  active: number;
-  count: number;
-  label: string;
-  progress: MotionValue<number>;
-  reduced: boolean;
-}) {
-  return (
-    <div className="mt-4 flex items-center gap-8 border-t border-white/10 pt-8 text-xs text-[#9FA89D]">
-      <div className="flex items-center gap-2">
-        <span className="font-semibold text-warmGold">
-          {String(active + 1).padStart(2, "0")}
-        </span>
-        <span className="h-px w-8 bg-white/20" />
-        <span className="text-white/40">{String(count).padStart(2, "0")}</span>
-      </div>
-
-      <motion.span
-        key={label}
-        initial={reduced ? false : { opacity: 0, y: 8 }}
-        animate={reduced ? undefined : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
-        className="inline-flex items-center gap-2"
-      >
-        <span className="h-1.5 w-1.5 rounded-full bg-warmGold" />
-        <span className="text-[11px] uppercase tracking-wider text-[#B5BFB2]">
-          {label}
-        </span>
-      </motion.span>
-
-      {/* Scroll-linked hairline */}
-      <div className="ml-auto hidden h-px w-32 bg-white/15 sm:block">
-        <motion.div
-          className="h-full origin-left bg-warmGold"
-          style={reduced ? { scaleX: 1 } : { scaleX: progress }}
-        />
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ *
- * Which slide is in view, derived from scroll progress.
- * ------------------------------------------------------------------ */
-function useActiveSlide(progress: MotionValue<number>, count: number) {
-  const [active, setActive] = useState(0);
-
-  useMotionValueEvent(progress, "change", (value) => {
-    const next = Math.min(count - 1, Math.max(0, Math.floor(value * count)));
-    setActive((current) => (current === next ? current : next));
-  });
-
-  return active;
 }

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { FULL_MENU_CATEGORIES, type MenuItem, type MenuCategoryData } from "@/lib/full-menu-data";
 import { useSmoothScroll } from "@/components/smooth-scroll-provider";
+import { SearchDishRow } from "./search-dish-row";
 
 export function SearchModal({
   isOpen,
@@ -156,50 +156,14 @@ export function SearchModal({
           <div className="mt-4 max-h-[50vh] sm:max-h-[380px] overflow-y-auto pr-1 space-y-2.5">
             {filtered.length > 0 ? (
               filtered.map((item) => (
-                <div
+                <SearchDishRow
                   key={item.id}
-                  onClick={() => {
-                    onSelectDish(item);
+                  item={item}
+                  onSelect={(selected) => {
+                    onSelectDish(selected);
                     onClose();
                   }}
-                  className="group flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-[#EDE7D9] bg-white p-3 shadow-xs hover:border-[#1C241B]/30 hover:bg-[#F6F2E8] transition-all"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[#EFE9DD]">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="font-serif text-sm font-semibold text-[#1C241B] group-hover:text-[#C5A880] transition-colors">
-                          {item.name}
-                        </h4>
-                        {item.nameLocal && (
-                          <span className="text-xs text-[#7A8374] font-medium" dir="rtl">
-                            {item.nameLocal}
-                          </span>
-                        )}
-                      </div>
-                      <p className="line-clamp-1 text-[11px] text-[#767E71]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="font-sans text-xs sm:text-sm font-bold tabular-nums tracking-normal text-[#1C241B]">
-                      {item.currency || "AED"} {Number(item.price).toFixed(2)}
-                    </span>
-                    {item.badge && (
-                      <span className="block text-[8.5px] font-bold uppercase tracking-wider text-[#C5A880]">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                </div>
+                />
               ))
             ) : (
               <p className="py-8 text-center text-xs text-[#868E81]">
