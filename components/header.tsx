@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { navLinks } from "@/lib/data";
 import { usePrefersReducedMotion } from "@/components/smooth-scroll-provider";
 import { EASE_EDITORIAL, Magnetic } from "@/components/motion-primitives";
-import { CloseIcon, MenuIcon, WhatsAppIcon } from "@/components/icons";
+import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 
 export function Header() {
   const [hidden, setHidden] = useState(false);
@@ -264,19 +264,23 @@ export function Header() {
                 >
                   Book a Table
                 </Link>
-                <div className="flex flex-col gap-1.5 pt-1">
+                <div className="flex items-center gap-3 pt-1">
                   <a
                     href="https://wa.me/971568763616"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#25D366] hover:underline"
+                    aria-label="WhatsApp Concierge"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/35 bg-[#25D366]/10 text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white"
                   >
-                    <WhatsAppIcon className="h-4 w-4 fill-[#25D366]" />
-                    <span>WhatsApp: +971 56 876 3616</span>
+                    <WhatsAppIcon className="h-4 w-4 fill-current" />
                   </a>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-oliveMuted">
-                    Tel: +971 56 876 3616
-                  </p>
+                  <a
+                    href="tel:+971568763616"
+                    aria-label="Call Concierge"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#ECE7DC] bg-[#FAF7F0] text-oliveDark transition-colors hover:border-warmGold hover:text-warmGold"
+                  >
+                    <PhoneIcon className="h-4 w-4" />
+                  </a>
                 </div>
               </motion.div>
             </motion.nav>

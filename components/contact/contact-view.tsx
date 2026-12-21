@@ -67,17 +67,19 @@ export function ContactView() {
     {
       title: "WhatsApp Concierge",
       caption: "Instant WhatsApp Chat",
-      value: "+971 56 876 3616",
+      value: "",
       href: "https://wa.me/971568763616",
       icon: WhatsAppIcon,
+      isPhone: true,
       note: "Click to chat directly with guest concierge",
     },
     {
       title: "Direct Reservations",
       caption: "Telephone Hotline",
-      value: "+971 56 876 3616",
+      value: "",
       href: "tel:+971568763616",
       icon: PhoneIcon,
+      isPhone: true,
       note: "Available daily 11:00 AM – 11:00 PM",
     },
     {
@@ -199,14 +201,26 @@ export function ContactView() {
                     </h3>
 
                     {card.href ? (
-                      <a
-                        href={card.href}
-                        target={card.href.startsWith("http") ? "_blank" : undefined}
-                        rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="mt-2 block font-sans text-sm font-semibold text-[#6d7835] hover:text-[#5b642c] transition-colors"
-                      >
-                        {card.value}
-                      </a>
+                      card.isPhone ? (
+                        <a
+                          href={card.href}
+                          target={card.href.startsWith("http") ? "_blank" : undefined}
+                          rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          aria-label={card.title}
+                          className="mt-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#6d7835]/35 bg-[#FAF7F0] text-[#6d7835] transition-all duration-300 hover:bg-[#6d7835] hover:text-white"
+                        >
+                          <Icon className="h-4 w-4" />
+                        </a>
+                      ) : (
+                        <a
+                          href={card.href}
+                          target={card.href.startsWith("http") ? "_blank" : undefined}
+                          rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="mt-2 block font-sans text-sm font-semibold text-[#6d7835] hover:text-[#5b642c] transition-colors"
+                        >
+                          {card.value}
+                        </a>
+                      )
                     ) : (
                       <p className="mt-2 font-sans text-sm font-semibold text-oliveDark">
                         {card.value}
@@ -455,9 +469,10 @@ export function ContactView() {
                       <div className="mt-2 flex flex-wrap items-center gap-4 text-xs font-medium">
                         <a
                           href={`tel:${loc.phone.replace(/[^0-9+]/g, "")}`}
-                          className="font-sans font-semibold text-[#6d7835] hover:text-[#5b642c]"
+                          aria-label="Call Concierge"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#6d7835]/30 bg-white text-[#6d7835] transition-colors hover:bg-[#6d7835] hover:text-white"
                         >
-                          {loc.phone}
+                          <PhoneIcon className="h-3.5 w-3.5" />
                         </a>
                         <span className="text-[#C5BCAD]">•</span>
                         <a

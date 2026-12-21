@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { usePrefersReducedMotion } from "@/components/smooth-scroll-provider";
 
-const VIDEO_SRC = "/video/journey-plate.mp4";
+const VIDEO_SRC = "/video/journey-plate.mp4?v=3";
 
 /**
  * First-frame poster extracted from the compressed journey clip so the
  * poster hands over to playback without a visible jump.
  */
-const VIDEO_POSTER = "/images/journey-plate-poster.jpg";
+const VIDEO_POSTER = "/images/journey-plate-poster.jpg?v=2";
 
 /** Warm ground behind the poster, and the reduced-motion end state. */
 const FALLBACK =
@@ -97,7 +97,7 @@ export function JourneyPlate({ className = "" }: { className?: string }) {
         preload="auto"
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute inset-0 h-full w-full object-cover object-[60%_center] sm:object-[68%_center] lg:object-center transition-opacity duration-700 opacity-100"
+        className="absolute inset-0 h-full w-full object-cover object-[60%_center] sm:object-[68%_center] lg:object-center transform-gpu [backface-visibility:hidden] transition-opacity duration-700 opacity-100"
       />
     </div>
   );

@@ -11,17 +11,19 @@ export function ContactSection() {
     {
       title: "WhatsApp Concierge",
       caption: "Instant WhatsApp Chat",
-      value: "+971 56 876 3616",
+      value: "",
       href: "https://wa.me/971568763616",
       icon: WhatsAppIcon,
+      isPhone: true,
       note: "Click to chat directly with guest concierge",
     },
     {
       title: "Direct Reservations",
       caption: "Telephone Hotline",
-      value: "+971 56 876 3616",
+      value: "",
       href: "tel:+971568763616",
       icon: PhoneIcon,
+      isPhone: true,
       note: "Available daily 11:00 AM – 11:00 PM",
     },
     {
@@ -110,14 +112,26 @@ export function ContactSection() {
                   </h3>
 
                   {card.href ? (
-                    <a
-                      href={card.href}
-                      target={card.href.startsWith("http") ? "_blank" : undefined}
-                      rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="mt-2 block text-sm font-semibold text-warmGold hover:underline"
-                    >
-                      {card.value}
-                    </a>
+                    card.isPhone ? (
+                      <a
+                        href={card.href}
+                        target={card.href.startsWith("http") ? "_blank" : undefined}
+                        rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        aria-label={card.title}
+                        className="mt-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-warmGold/40 bg-[#FAF7F0] text-warmGold transition-all duration-300 hover:bg-warmGold hover:text-white"
+                      >
+                        <Icon className="h-4 w-4" />
+                      </a>
+                    ) : (
+                      <a
+                        href={card.href}
+                        target={card.href.startsWith("http") ? "_blank" : undefined}
+                        rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="mt-2 block text-sm font-semibold text-warmGold hover:underline"
+                      >
+                        {card.value}
+                      </a>
+                    )
                   ) : (
                     <p className="mt-2 text-sm font-semibold text-oliveDark">
                       {card.value}

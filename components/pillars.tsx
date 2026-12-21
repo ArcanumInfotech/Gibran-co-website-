@@ -263,12 +263,24 @@ export function Pillars() {
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <PhoneIcon className="h-4 w-4 shrink-0 text-warmGold" />
                       <a
                         href={`tel:${loc.phone.replace(/\s+/g, "")}`}
-                        className="font-medium text-oliveDark hover:text-warmGold transition-colors"
+                        aria-label="Call Concierge"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-warmGold/40 bg-[#FAF7F0] text-warmGold transition-colors hover:bg-warmGold hover:text-white"
                       >
-                        {loc.phone}
+                        <PhoneIcon className="h-3.5 w-3.5" />
+                      </a>
+                      <a
+                        href="https://wa.me/971568763616"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp Concierge"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#25D366]/35 bg-[#25D366]/10 text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white"
+                      >
+                        <span className="sr-only">WhatsApp</span>
+                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+                          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.094.188-.219.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z" />
+                        </svg>
                       </a>
                     </div>
                   </div>

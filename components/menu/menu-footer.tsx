@@ -47,8 +47,6 @@ export function MenuFooter() {
               Direct Contact
             </span>
             <p className="text-xs leading-relaxed text-[#6E7569]">
-              +971 56 876 3616
-              <br />
               concierge@gibranandco.com
             </p>
           </div>

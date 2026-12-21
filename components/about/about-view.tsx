@@ -171,16 +171,20 @@ export function AboutView() {
             transition={{ duration: 0.9, ease: EASE_EDITORIAL }}
             className="lg:col-span-5 relative"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[#ECE7DC] shadow-xl">
-              <Image
-                src="/images/about-inspiration.jpg"
-                alt="Gibran & Co. charcoal-grilled kafta mishwiye with roasted vegetables, spiced bread, and biwaz"
-                fill
-                sizes="(max-width: 1024px) 100vw, 420px"
-                className="object-cover transition-transform duration-1000 hover:scale-105"
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[#ECE7DC] shadow-xl bg-[#182317]">
+              <video
+                src="/video/about-inspiration.mp4?v=2"
+                poster="/images/about-inspiration-poster.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-label="Gibran & Co. modern Lebanese deli culinary showcase"
+                className="h-full w-full object-cover transform-gpu [backface-visibility:hidden]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute bottom-6 left-6 right-6 text-white">
                 <span className="eyebrow !text-warmGold mb-1 block">Modern Lebanese Deli</span>
                 <p className="font-serif text-xl sm:text-2xl font-normal">
                   Warm Bread &amp; Strong Coffee
@@ -319,9 +323,15 @@ export function AboutView() {
                     <ClockIcon className="h-3.5 w-3.5 text-warmGold" />
                     <span>{loc.hours}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <PhoneIcon className="h-3.5 w-3.5 text-warmGold" />
-                    <span>{loc.phone}</span>
+                  <div className="flex items-center gap-2.5 pt-1">
+                    <a
+                      href={`tel:${loc.phone.replace(/\s+/g, "")}`}
+                      aria-label="Call Concierge"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-warmGold/40 bg-white text-warmGold transition-colors hover:bg-warmGold hover:text-white"
+                    >
+                      <PhoneIcon className="h-3.5 w-3.5" />
+                    </a>
+                    <span className="text-xs text-oliveMuted">Call Concierge</span>
                   </div>
                 </div>
               </div>
