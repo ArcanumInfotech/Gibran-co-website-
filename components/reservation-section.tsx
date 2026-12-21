@@ -9,17 +9,17 @@ import { EASE_EDITORIAL, Magnetic, SplitText, usePrefersReducedMotion } from "@/
 const featuredDishes = [
   {
     src: "/assets/gallery/dishes/mixed-grill-platter.jpg",
-    title: "Grand Mixed Grill",
+    title: "Mixed Grill Platter",
     note: "Charcoal-seared skewers, warm bread & toum",
   },
   {
     src: "/assets/gallery/dishes/arayes.jpg",
-    title: "Charcoal-Grilled Arayes",
+    title: "Arayes",
     note: "Crisp spiced lamb pita from the embers",
   },
   {
     src: "/assets/gallery/dishes/lebanese-breakfast.jpg",
-    title: "Lebanese Table Spread",
+    title: "Lebanese Breakfast",
     note: "Labneh, halloumi, olives & warm flatbread",
   },
 ];

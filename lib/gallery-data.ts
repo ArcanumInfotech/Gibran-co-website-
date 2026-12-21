@@ -45,7 +45,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-arayes",
     src: "/assets/gallery/dishes/arayes.jpg",
-    headline: "Charcoal-Grilled Arayes",
+    headline: "Arayes",
     category: "grills",
     categoryLabel: "Grills & Platters",
     badge: "From the Grill",
@@ -56,7 +56,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-kafta-mishwiye",
     src: "/assets/gallery/dishes/kafta-mishwiye.jpg",
-    headline: "Charcoal Kafta Mishwiye",
+    headline: "Kafta Mishwiye",
     category: "grills",
     categoryLabel: "Grills & Platters",
     badge: "Charcoal Hearth",
@@ -78,7 +78,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-lahme-mishwiye",
     src: "/assets/gallery/dishes/lahme-mishwiye.jpg",
-    headline: "Grilled Lamb Skewers (Lahme Mishwiye)",
+    headline: "Lahme Mishwiye",
     category: "grills",
     categoryLabel: "Grills & Platters",
     badge: "Charcoal Hearth",
@@ -89,7 +89,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-mixed-grill-platter",
     src: "/assets/gallery/dishes/mixed-grill-platter.jpg",
-    headline: "Gibran Grand Mixed Grill Platter",
+    headline: "Mixed Grill Platter",
     category: "grills",
     categoryLabel: "Grills & Platters",
     badge: "Sharing Platter",
@@ -100,7 +100,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-shish-taouk",
     src: "/assets/gallery/dishes/shish-taouk.jpg",
-    headline: "Charcoal Shish Taouk Platter",
+    headline: "Shish Taouk",
     category: "grills",
     categoryLabel: "Grills & Platters",
     badge: "Charcoal Hearth",
@@ -111,7 +111,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-meat-shawarma",
     src: "/assets/gallery/dishes/meat-shawarma.jpg",
-    headline: "Artisanal Beef Shawarma Platter",
+    headline: "Meat Shawarma",
     category: "grills",
     categoryLabel: "Grills & Platters",
     badge: "Rotisserie Craft",
@@ -122,7 +122,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-burghul",
     src: "/assets/gallery/dishes/burghul.jpg",
-    headline: "Traditional Spiced Burghul",
+    headline: "Burghul",
     category: "grills",
     categoryLabel: "Grills & Platters",
     badge: "Heritage Grain",
@@ -137,7 +137,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-hummus",
     src: "/assets/gallery/dishes/hummus.jpg",
-    headline: "Velvety Classic Hummus",
+    headline: "Hummus",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "Traditional Mezza",
@@ -148,7 +148,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-moutabal",
     src: "/assets/gallery/dishes/moutabal.jpg",
-    headline: "Charred Eggplant Moutabal",
+    headline: "Moutabal",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "Traditional Mezza",
@@ -181,7 +181,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-moussaka",
     src: "/assets/gallery/dishes/moussaka.jpg",
-    headline: "Roasted Eggplant Moussaka (Maghmour)",
+    headline: "Moussaka",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "Traditional Mezza",
@@ -192,7 +192,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-warak-enab",
     src: "/assets/gallery/dishes/warak-enab.jpg",
-    headline: "Hand-Rolled Warak Enab",
+    headline: "Warak Enab",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "Traditional Mezza",
@@ -203,7 +203,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-cheese-rolls",
     src: "/assets/gallery/dishes/cheese-rolls.jpg",
-    headline: "Crispy Cheese Rolls (Rakakat)",
+    headline: "Cheese Rolls",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "Hot Mezza",
@@ -214,7 +214,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-kibbeh",
     src: "/assets/gallery/dishes/kibbeh.jpg",
-    headline: "Golden Fried Kibbeh",
+    headline: "Kibbeh",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "Hot Mezza",
@@ -225,7 +225,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-sambousek",
     src: "/assets/gallery/dishes/sambousek.jpg",
-    headline: "Crisp Lamb Sambousek",
+    headline: "Sambousek",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "Hot Mezza",
@@ -236,7 +236,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-fatayer",
     src: "/assets/gallery/dishes/fatayer.jpg",
-    headline: "Spinach & Sumac Fatayer",
+    headline: "Fatayer",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "From the Bakery",
@@ -247,7 +247,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-manakish",
     src: "/assets/gallery/dishes/manakish.jpg",
-    headline: "Stone-Baked Za'atar & Cheese Manakish",
+    headline: "Manakish",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "From the Bakery",
@@ -258,7 +258,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-sfiha",
     src: "/assets/gallery/dishes/sfiha.jpg",
-    headline: "Baalbek Meat Sfiha",
+    headline: "Sfiha",
     category: "mezza",
     categoryLabel: "Mezza & Bakery",
     badge: "From the Bakery",
@@ -273,7 +273,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-fattouch",
     src: "/assets/gallery/dishes/fattouch.jpg",
-    headline: "Classic Lebanese Fattoush",
+    headline: "Fattouch",
     category: "salads",
     categoryLabel: "Salads & Breakfast",
     badge: "Garden Fresh",
@@ -284,7 +284,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-tabbouleh",
     src: "/assets/gallery/dishes/tabbouleh.jpg",
-    headline: "Fresh Garden Tabbouleh",
+    headline: "Tabbouleh",
     category: "salads",
     categoryLabel: "Salads & Breakfast",
     badge: "Garden Fresh",
@@ -306,7 +306,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-meat-shawarma-salad",
     src: "/assets/gallery/dishes/meat-shawarma-salad.jpg",
-    headline: "Beef Shawarma Salad",
+    headline: "Meat Shawarma Salad",
     category: "salads",
     categoryLabel: "Salads & Breakfast",
     badge: "Fresh & Hearty",
@@ -317,7 +317,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-falafel-salad",
     src: "/assets/gallery/dishes/falafel-salad.jpg",
-    headline: "Crispy Falafel & Tahini Salad",
+    headline: "Falafel Salad",
     category: "salads",
     categoryLabel: "Salads & Breakfast",
     badge: "Plant-Based",
@@ -328,7 +328,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-lebanese-breakfast",
     src: "/assets/gallery/dishes/lebanese-breakfast.jpg",
-    headline: "Authentic Lebanese Breakfast",
+    headline: "Lebanese Breakfast",
     category: "salads",
     categoryLabel: "Salads & Breakfast",
     badge: "Morning Table",
@@ -343,7 +343,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-sandwich-chicken-shawarma",
     src: "/assets/gallery/dishes/sandwich-chicken-shawarma.jpg",
-    headline: "Chicken Shawarma Wrap",
+    headline: "Sandwich Chicken Shawarma",
     category: "wraps",
     categoryLabel: "Wraps & Burgers",
     badge: "Deli Wraps",
@@ -354,7 +354,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-sandwich-chicken-shish",
     src: "/assets/gallery/dishes/sandiwch-chicken-shish.jpg",
-    headline: "Shish Taouk Wrap",
+    headline: "Sandwich Chicken Shish",
     category: "wraps",
     categoryLabel: "Wraps & Burgers",
     badge: "Deli Wraps",
@@ -365,7 +365,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-sandwich-kafta",
     src: "/assets/gallery/dishes/sandwich-kafta.jpg",
-    headline: "Charcoal Kafta Wrap",
+    headline: "Sandwich Kafta",
     category: "wraps",
     categoryLabel: "Wraps & Burgers",
     badge: "Deli Wraps",
@@ -376,7 +376,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-sandwich-falafel",
     src: "/assets/gallery/dishes/sandwich-falafel.jpg",
-    headline: "Crispy Falafel Wrap",
+    headline: "Sandwich Falafel",
     category: "wraps",
     categoryLabel: "Wraps & Burgers",
     badge: "Deli Wraps",
@@ -387,7 +387,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-burger",
     src: "/assets/gallery/dishes/burger.jpg",
-    headline: "Gibran Signature Burger",
+    headline: "Burger",
     category: "wraps",
     categoryLabel: "Wraps & Burgers",
     badge: "House Classic",
@@ -402,7 +402,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-ash-al-saraya",
     src: "/assets/gallery/dishes/ash-al-saraya.jpg",
-    headline: "Aish El Saraya",
+    headline: "Ash Al Saraya",
     category: "desserts",
     categoryLabel: "Desserts & Sweets",
     badge: "Sweet Finale",
@@ -413,7 +413,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-beirut-pistachio",
     src: "/assets/gallery/dishes/beirut-pistachio.jpg",
-    headline: "Beirut Pistachio Delight",
+    headline: "Beirut Pistachio",
     category: "desserts",
     categoryLabel: "Desserts & Sweets",
     badge: "Sweet Finale",
@@ -435,7 +435,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-mouhalabiyeh",
     src: "/assets/gallery/dishes/mouhalabiyeh.jpg",
-    headline: "Orange Blossom Mouhalabiyeh",
+    headline: "Mouhalabiyeh",
     category: "desserts",
     categoryLabel: "Desserts & Sweets",
     badge: "Sweet Finale",
@@ -446,7 +446,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-riz-bi-halib",
     src: "/assets/gallery/dishes/riz-bi-halib.jpg",
-    headline: "Creamy Riz Bi Halib",
+    headline: "Riz Bi Halib",
     category: "desserts",
     categoryLabel: "Desserts & Sweets",
     badge: "Sweet Finale",
@@ -457,7 +457,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-custard",
     src: "/assets/gallery/dishes/custard.jpg",
-    headline: "Silky Levantine Custard",
+    headline: "Custard",
     category: "desserts",
     categoryLabel: "Desserts & Sweets",
     badge: "Sweet Finale",
@@ -468,7 +468,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "dish-poet-rose",
     src: "/assets/gallery/dishes/poet-rose.jpg",
-    headline: "Poet Rose Signature Dessert",
+    headline: "Poet Rose",
     category: "desserts",
     categoryLabel: "Desserts & Sweets",
     badge: "Sweet Finale",
