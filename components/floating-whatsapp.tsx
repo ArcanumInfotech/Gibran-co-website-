@@ -43,7 +43,7 @@ export function FloatingWhatsApp() {
                 Concierge Online
               </p>
               <p className="font-sans text-xs font-semibold text-white">
-                Chat on WhatsApp • {RESTAURANT_WHATSAPP_DISPLAY}
+                Chat on WhatsApp
               </p>
             </div>
           </motion.div>
