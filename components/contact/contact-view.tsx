@@ -411,10 +411,7 @@ export function ContactView() {
                       <ArrowRightIcon className="h-3.5 w-3.5" />
                     </button>
 
-                    <div className="flex items-center gap-2 text-xs font-medium text-oliveMuted">
-                      <WhatsAppIcon className="h-4 w-4 fill-[#25D366]" />
-                      <span>Routes to WhatsApp Concierge</span>
-                    </div>
+
                   </div>
                 </form>
               )}
