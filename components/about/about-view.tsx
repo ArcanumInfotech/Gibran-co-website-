@@ -15,9 +15,7 @@ export function AboutView() {
 
   return (
     <div className="relative w-full max-w-full overflow-hidden bg-[#FAF7F0] text-oliveDark">
-      {/* ─────────────────────────────────────────────────────────────
-          1. HERO BANNER WITH CASCADING BOTANICAL OLIVE BRANCH DRAPE
-      ───────────────────────────────────────────────────────────── */}
+      {/* 1. HERO BANNER */}
       <section className="relative min-h-[58vh] sm:min-h-[64vh] lg:min-h-[72vh] w-full overflow-hidden bg-[#182317] text-[#FAF7F0] flex flex-col justify-center">
         {/* Ambient atmospheric backdrop */}
         <div className="absolute inset-0 z-0">
@@ -102,9 +100,7 @@ export function AboutView() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. PHILOSOPHY & BOTANICAL INSPIRATION
-      ───────────────────────────────────────────────────────────── */}
+      {/* 2. PHILOSOPHY & BOTANICAL INSPIRATION */}
       <section className="relative py-20 lg:py-28 px-6 sm:px-8 lg:px-12 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Narrative Column */}

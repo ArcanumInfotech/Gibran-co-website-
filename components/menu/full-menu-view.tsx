@@ -2,17 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { TableSelectionBar } from "@/components/menu/table-selection-bar";
 import { type MenuItem } from "@/lib/full-menu-data";
 import { MenuHeader } from "@/components/menu/menu-header";
 import { MenuFooter } from "@/components/menu/menu-footer";
-import { DishModal } from "@/components/menu/dish-modal";
-import { ReservationModal } from "@/components/menu/reservation-modal";
-import { SearchModal } from "@/components/menu/search-modal";
 import { FullMenuSidebar } from "@/components/menu/full-menu-sidebar";
 import { FullMenuBannerAndFilters } from "@/components/menu/full-menu-banner";
 import { FullMenuDishCard } from "@/components/menu/full-menu-dish-card";
+import { FullMenuModals } from "@/components/menu/full-menu-modals";
 import { useFullMenuState } from "@/components/menu/use-full-menu";
 
 export function FullMenuView({
@@ -158,22 +154,15 @@ export function FullMenuView({
         <MenuFooter />
       </div>
 
-      {/* Toast Notification */}
-      <AnimatePresence>
-        {toastMessage && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#1C241B] text-white px-5 py-2.5 text-xs font-medium shadow-2xl border border-white/15 backdrop-blur-md"
-          >
-            {toastMessage}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Floating Table Selection Bar */}
-      <TableSelectionBar
+      <FullMenuModals
+        toastMessage={toastMessage}
+        selectedDish={selectedDish}
+        setSelectedDish={setSelectedDish}
+        isReservationOpen={isReservationOpen}
+        setIsReservationOpen={setIsReservationOpen}
+        isSearchOpen={isSearchOpen}
+        setIsSearchOpen={setIsSearchOpen}
+        onAddToSelection={handleAddToSelection}
         onReserveClick={() => {
           if (isModal) {
             setIsReservationOpen(true);
@@ -182,33 +171,6 @@ export function FullMenuView({
           }
         }}
       />
-
-      {/* Modals */}
-      {selectedDish && (
-        <DishModal
-          dish={selectedDish}
-          onClose={() => setSelectedDish(null)}
-          onAddToSelection={handleAddToSelection}
-        />
-      )}
-
-      {isReservationOpen && (
-        <ReservationModal
-          isOpen={isReservationOpen}
-          onClose={() => setIsReservationOpen(false)}
-        />
-      )}
-
-      {isSearchOpen && (
-        <SearchModal
-          isOpen={isSearchOpen}
-          onClose={() => setIsSearchOpen(false)}
-          onSelectDish={(dish) => {
-            setSelectedDish(dish);
-            setIsSearchOpen(false);
-          }}
-        />
-      )}
     </div>
   );
 }

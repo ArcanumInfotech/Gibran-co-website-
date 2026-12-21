@@ -67,14 +67,14 @@ export function SearchModal({
 
   const filtered = query.trim()
     ? uniqueItems.filter(
-        (dish) =>
-          dish.name.toLowerCase().includes(query.toLowerCase()) ||
-          (dish.nameLocal && dish.nameLocal.toLowerCase().includes(query.toLowerCase())) ||
-          (dish.code && dish.code.toLowerCase().includes(query.toLowerCase())) ||
-          dish.description.toLowerCase().includes(query.toLowerCase()) ||
-          dish.subgroupName?.toLowerCase().includes(query.toLowerCase()) ||
-          dish.dietary.some((tag) => tag.toLowerCase().includes(query.toLowerCase()))
-      )
+      (dish) =>
+        dish.name.toLowerCase().includes(query.toLowerCase()) ||
+        (dish.nameLocal && dish.nameLocal.toLowerCase().includes(query.toLowerCase())) ||
+        (dish.code && dish.code.toLowerCase().includes(query.toLowerCase())) ||
+        dish.description.toLowerCase().includes(query.toLowerCase()) ||
+        dish.subgroupName?.toLowerCase().includes(query.toLowerCase()) ||
+        dish.dietary.some((tag) => tag.toLowerCase().includes(query.toLowerCase()))
+    )
     : uniqueItems.slice(0, 8);
 
   return (
