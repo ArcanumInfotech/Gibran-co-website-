@@ -46,37 +46,15 @@ export type RestaurantLocation = {
 
 export const restaurantLocations: RestaurantLocation[] = [
   {
-    id: "bahrain",
-    city: "Bahrain",
-    district: "Block 338, Adliya",
-    country: "Kingdom of Bahrain",
-    address: "Road 3819, Block 338, Adliya, Manama",
-    hours: "12:00 PM – 11:00 PM (Daily)",
-    phone: "+973 1771 4567",
-    badge: "Flagship House",
-    mapUrl: "https://maps.google.com/?q=Block+338+Adliya+Bahrain",
-  },
-  {
     id: "abu-dhabi",
     city: "Abu Dhabi",
-    district: "Al Maryah Island",
+    district: "Lulu Island",
     country: "United Arab Emirates",
-    address: "The Galleria Promenade, Al Maryah Island",
-    hours: "12:00 PM – 12:00 AM (Daily)",
-    phone: "+971 2 645 8920",
-    badge: "Waterfront Lounge",
-    mapUrl: "https://maps.google.com/?q=The+Galleria+Al+Maryah+Island+Abu+Dhabi",
-  },
-  {
-    id: "beirut",
-    city: "Beirut",
-    district: "Saifi Village",
-    country: "Lebanon",
-    address: "Quartier des Arts, Saifi Village, Beirut",
-    hours: "1:00 PM – 11:30 PM (Daily)",
-    phone: "+961 1 980 120",
-    badge: "Artisan Courtyard",
-    mapUrl: "https://maps.google.com/?q=Saifi+Village+Beirut+Lebanon",
+    address: "Lulu Island, Abu Dhabi, United Arab Emirates",
+    hours: "12:00 PM – 11:00 PM (Daily)",
+    phone: "+971 56 876 3616",
+    badge: "Flagship House",
+    mapUrl: "https://maps.google.com/?q=Lulu+Island+Abu+Dhabi",
   },
 ];
 
@@ -267,7 +245,7 @@ export const infoStrip: {
 }[] = [
     {
       label: "Location",
-      value: "Bahrain / Abu Dhabi & Beirut",
+      value: "Lulu Island, Abu Dhabi",
       icon: "pin",
     },
     {
@@ -277,7 +255,7 @@ export const infoStrip: {
     },
     {
       label: "Call Us",
-      value: "+971 56 505 3149",
+      value: "+971 56 876 3616",
       icon: "phone",
       id: "contact",
     },

@@ -208,7 +208,7 @@ export function LightboxModal({
                       Location
                     </span>
                     <span className="font-medium text-primary">
-                      {currentItem.location || "Adliya Block 338, Bahrain"}
+                      {currentItem.location || "Lulu Island, Abu Dhabi"}
                     </span>
                   </div>
 

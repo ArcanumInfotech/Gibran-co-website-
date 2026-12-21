@@ -39,16 +39,14 @@ interface ReservationData {
 }
 
 const locationOptions = [
-  "Bahrain — Block 338 Adliya",
-  "Abu Dhabi — Al Maryah Island",
-  "Beirut — Saifi Village",
+  "Abu Dhabi — Lulu Island",
 ];
 
 export function ReservationView() {
   const [formData, setFormData] = useState<ReservationData>({
     name: "",
     phone: "",
-    location: "Bahrain — Block 338 Adliya",
+    location: "Abu Dhabi — Lulu Island",
     date: "",
     time: "7:00 PM",
     guests: "2 Guests",
@@ -545,7 +543,7 @@ export function ReservationView() {
                       </Magnetic>
 
                       <a
-                        href="https://wa.me/971565053149?text=Hello%20Gibran%20%26%20Co.%20Concierge%2C%20I%20would%20like%20to%20reserve%20a%20table."
+                        href="https://wa.me/971568763616?text=Hello%20Gibran%20%26%20Co.%20Concierge%2C%20I%20would%20like%20to%20reserve%20a%20table."
                         className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-black/25 px-5 py-3.5 text-xs font-semibold text-[#A6B8A2] hover:text-white hover:border-[#C5A880] transition-colors"
                       >
                         <WhatsAppIcon className="h-3.5 w-3.5 fill-[#25D366]" />
@@ -772,7 +770,7 @@ export function ReservationView() {
                   Location
                 </span>
                 <span className="font-serif text-sm font-medium text-white sm:text-base">
-                  {formData.location.split("—")[0].trim() || "Bahrain"}
+                  Lulu Island, Abu Dhabi
                 </span>
               </div>
             </div>
@@ -802,10 +800,10 @@ export function ReservationView() {
                   Call Us
                 </span>
                 <a
-                  href="tel:+971565053149"
+                  href="tel:+971568763616"
                   className="font-sans text-sm font-medium text-white hover:text-[#C5A880] transition-colors sm:text-base tracking-normal"
                 >
-                  +971 56 505 3149
+                  +971 56 876 3616
                 </a>
               </div>
             </div>

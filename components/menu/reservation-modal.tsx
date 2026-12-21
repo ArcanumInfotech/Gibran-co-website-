@@ -23,7 +23,7 @@ export function ReservationModal({
   const modalCardRef = useRef<HTMLDivElement>(null);
 
   const [step, setStep] = useState<"form" | "confirmed">("form");
-  const [location, setLocation] = useState("Bahrain — Block 338 Adliya");
+  const [location, setLocation] = useState("Abu Dhabi — Lulu Island");
   const [guests, setGuests] = useState("2 Guests");
   const [date, setDate] = useState("Tonight");
   const [time, setTime] = useState("8:00 PM");
@@ -215,9 +215,7 @@ export function ReservationModal({
                   onChange={(e) => setLocation(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-[#DCD5C6] bg-white px-3.5 py-2.5 text-xs text-[#1C241B] focus:border-[#1C241B] focus:ring-0"
                 >
-                  <option>Bahrain — Block 338 Adliya</option>
-                  <option>Abu Dhabi — Al Maryah Island</option>
-                  <option>Beirut — Saifi Village</option>
+                  <option>Abu Dhabi — Lulu Island</option>
                 </select>
               </div>
 
@@ -304,7 +302,7 @@ export function ReservationModal({
                     <input
                       type="tel"
                       required
-                      placeholder="+971 56 505 3149"
+                      placeholder="+971 56 876 3616"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className="mt-1 w-full rounded-xl border border-[#DCD5C6] bg-white px-3.5 py-2.5 text-xs text-[#1C241B] focus:border-[#1C241B] focus:ring-0"

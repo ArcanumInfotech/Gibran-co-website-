@@ -185,22 +185,22 @@ export function Pillars() {
           >
             <div className="inline-flex items-center justify-center gap-2 text-oliveDark">
               <PinIcon className="h-4 w-4 text-warmGold" />
-              <span className="eyebrow !text-oliveDark">Our Locations</span>
+              <span className="eyebrow !text-oliveDark">Our Location</span>
             </div>
 
             <h3 className="font-serif text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-normal text-oliveDark">
-              Visit Us in Bahrain, Abu Dhabi &amp; Beirut
+              Visit Us at Lulu Island, Abu Dhabi
             </h3>
 
             <p className="text-xs sm:text-sm font-light text-oliveMuted leading-relaxed px-2 sm:px-0">
-              Each destination captures our signature Levantine warmth, paired with
-              distinctive architectural elegance tailored to its city.
+              Our signature Levantine warmth, paired with distinctive architectural
+              elegance at Lulu Island, Abu Dhabi.
             </p>
           </motion.div>
 
-          {/* 3 Location Cards */}
+          {/* Location Card */}
           <motion.div
-            className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-8"
+            className="mx-auto max-w-lg"
             initial={reduced ? undefined : "hidden"}
             whileInView={reduced ? undefined : "show"}
             viewport={{ once: true, margin: "-60px" }}

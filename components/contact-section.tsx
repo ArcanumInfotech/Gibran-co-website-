@@ -11,16 +11,16 @@ export function ContactSection() {
     {
       title: "WhatsApp Concierge",
       caption: "Instant WhatsApp Chat",
-      value: "+971 56 505 3149",
-      href: "https://wa.me/971565053149",
+      value: "+971 56 876 3616",
+      href: "https://wa.me/971568763616",
       icon: WhatsAppIcon,
       note: "Click to chat directly with guest concierge",
     },
     {
       title: "Direct Reservations",
       caption: "Telephone Hotline",
-      value: "+971 56 505 3149",
-      href: "tel:+971565053149",
+      value: "+971 56 876 3616",
+      href: "tel:+971568763616",
       icon: PhoneIcon,
       note: "Available daily 11:00 AM – 11:00 PM",
     },
@@ -37,7 +37,7 @@ export function ContactSection() {
       caption: "Lunch & Dinner",
       value: "12:00 PM – 11:00 PM",
       icon: ClockIcon,
-      note: "Open seven days a week across all houses",
+      note: "Open seven days a week",
     },
   ];
 

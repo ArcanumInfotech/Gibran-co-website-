@@ -23,9 +23,9 @@ export function MenuFooter() {
               Location
             </span>
             <p className="text-xs leading-relaxed text-[#6E7569]">
-              Building 204, Road 3803
+              Lulu Island
               <br />
-              Block 338, Adliya, Kingdom of Bahrain
+              Abu Dhabi, United Arab Emirates
             </p>
           </div>
 
@@ -47,7 +47,7 @@ export function MenuFooter() {
               Direct Contact
             </span>
             <p className="text-xs leading-relaxed text-[#6E7569]">
-              +973 1729 4488
+              +971 56 876 3616
               <br />
               concierge@gibranandco.com
             </p>

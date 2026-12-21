@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   keywords: [
     "About Gibran & Co.",
     "Levantine Restaurant Heritage",
-    "Adliya Bahrain Fine Dining",
+    "Lulu Island Abu Dhabi Fine Dining",
     "Ancient Olive Tree Tradition",
     "Gibran Hospitality",
   ],

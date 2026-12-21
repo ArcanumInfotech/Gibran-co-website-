@@ -52,7 +52,7 @@ export function ContactView() {
       snapshot.message,
     ];
     const encodedText = encodeURIComponent(messageLines.join("\n"));
-    const whatsappUrl = `https://wa.me/971565053149?text=${encodedText}`;
+    const whatsappUrl = `https://wa.me/971568763616?text=${encodedText}`;
 
     setIsSubmitted(true);
     setIsSubmitting(false);
@@ -67,16 +67,16 @@ export function ContactView() {
     {
       title: "WhatsApp Concierge",
       caption: "Instant WhatsApp Chat",
-      value: "+971 56 505 3149",
-      href: "https://wa.me/971565053149",
+      value: "+971 56 876 3616",
+      href: "https://wa.me/971568763616",
       icon: WhatsAppIcon,
       note: "Click to chat directly with guest concierge",
     },
     {
       title: "Direct Reservations",
       caption: "Telephone Hotline",
-      value: "+971 56 505 3149",
-      href: "tel:+971565053149",
+      value: "+971 56 876 3616",
+      href: "tel:+971568763616",
       icon: PhoneIcon,
       note: "Available daily 11:00 AM – 11:00 PM",
     },
@@ -161,8 +161,8 @@ export function ContactView() {
               className="mx-auto max-w-2xl text-xs sm:text-base font-light leading-relaxed text-[#BCC6B8] tracking-wide"
             >
               Whether reserving a private dining salon, planning bespoke celebrations,
-              or inquiring about culinary pairings across our houses in Bahrain, Abu Dhabi,
-              and Beirut — our concierge is dedicated to your experience.
+              or inquiring about culinary pairings at our house in Lulu Island, Abu Dhabi
+              — our concierge is dedicated to your experience.
             </motion.p>
           </div>
         </div>
@@ -292,7 +292,7 @@ export function ContactView() {
                   {/* Actions: Open in WhatsApp or Send another */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <a
-                      href={`https://wa.me/971565053149?text=${encodeURIComponent(
+                      href={`https://wa.me/971568763616?text=${encodeURIComponent(
                         `*New Concierge Inquiry — Gibran & Co.*\n\n*Name:* ${submittedData.name}\n*Phone:* ${submittedData.phone}\n*Email:* ${submittedData.email}\n*Inquiry Topic:* ${submittedData.inquiryType}\n\n*Message:*\n${submittedData.message}`
                       )}`}
                       target="_blank"
@@ -364,7 +364,7 @@ export function ContactView() {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+971 56 505 3149"
+                        placeholder="+971 56 876 3616"
                         className="mt-1.5 w-full rounded-xl border border-[#DCD5C6] bg-white px-4 py-3 text-xs text-oliveDark placeholder-oliveMuted/60 transition-colors focus:border-[#6d7835] focus:outline-none focus:ring-1 focus:ring-[#6d7835]"
                       />
                     </div>
@@ -430,9 +430,9 @@ export function ContactView() {
             >
               <div className="rounded-3xl border border-[#ECE7DC] bg-[#FAF7F0] p-6 sm:p-8 space-y-6">
                 <div>
-                  <span className="eyebrow !text-warmGold">Our Houses</span>
+                  <span className="eyebrow !text-warmGold">Our House</span>
                   <h3 className="mt-1 font-serif text-2xl font-normal text-oliveDark">
-                    Regional Dining Houses
+                    Lulu Island, Abu Dhabi
                   </h3>
                 </div>
 

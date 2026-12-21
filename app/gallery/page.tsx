@@ -9,9 +9,9 @@ export const metadata: Metadata = {
     "Explore the sensory archive of Gibran & Co. — from sunlit limestone colonnades and ancient olive courtyards to Levantine culinary artistry and sand-brewed roastery rituals.",
   keywords: [
     "Gibran & Co. Gallery",
-    "Adliya Bahrain Fine Dining",
+    "Lulu Island Abu Dhabi Fine Dining",
     "Levantine Gastronomy Archive",
-    "Courtyard Dining Bahrain",
+    "Courtyard Dining Abu Dhabi",
     "Artisanal Roastery",
     "Olive Grove Architecture",
   ],

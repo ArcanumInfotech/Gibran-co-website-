@@ -6,11 +6,11 @@ import { ContactView } from "@/components/contact/contact-view";
 export const metadata: Metadata = {
   title: "Contact Us & Concierge | Gibran & Co.",
   description:
-    "Connect with Gibran & Co. regional concierge for table reservations, private culinary salon inquiries, and hospitality across Bahrain, Abu Dhabi, and Beirut.",
+    "Connect with Gibran & Co. concierge for table reservations, private culinary salon inquiries, and hospitality at Lulu Island, Abu Dhabi.",
   keywords: [
     "Contact Gibran & Co.",
     "Table Reservations Concierge",
-    "Adliya Bahrain Fine Dining Hotline",
+    "Lulu Island Abu Dhabi Fine Dining Hotline",
     "Private Dining Inquiries",
     "Gibran Hospitality",
   ],

@@ -1,31 +1,47 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { galleryItems, GalleryItem } from "@/lib/gallery-data";
 
 const categories = [
   { id: "all", label: "All" },
-  { id: "films", label: "Films & Motion" },
-  { id: "culinary", label: "Culinary & Dishes" },
-  { id: "ambience", label: "Ambience & Courtyard" },
-  { id: "majlis", label: "Evening & Majlis" },
-  { id: "roastery", label: "Roastery & Coffee" },
+  { id: "mezza", label: "Mezza & Bakery" },
+  { id: "salads", label: "Salads & Breakfast" },
+  { id: "grills", label: "Grills & Platters" },
+  { id: "wraps", label: "Wraps & Burgers" },
+  { id: "desserts", label: "Desserts & Sweets" },
 ] as const;
+
+const ITEMS_PER_PAGE = 9;
 
 export function GalleryView() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
+  const gridTopRef = useRef<HTMLElement>(null);
 
   const filteredItems = galleryItems.filter((item) => {
     if (activeCategory === "all") return true;
-    if (activeCategory === "films") return !!item.isVideo;
-    if (activeCategory === "ambience") {
-      return item.category === "ambience" || item.category === "architecture";
-    }
     return item.category === activeCategory;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedItems = filteredItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  const handleCategoryChange = (categoryId: string) => {
+    setActiveCategory(categoryId);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    const nextPage = Math.max(1, Math.min(page, totalPages));
+    setCurrentPage(nextPage);
+    gridTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const selectedIndex = selectedItem
     ? filteredItems.findIndex((it) => it.id === selectedItem.id)
@@ -82,7 +98,7 @@ export function GalleryView() {
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => handleCategoryChange(cat.id)}
                 className={`relative shrink-0 rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-medium uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                   isActive
                     ? "text-white shadow-md shadow-[#6d7835]/25"
@@ -106,13 +122,17 @@ export function GalleryView() {
       </header>
 
       {/* 2. AIRY, BORDERLESS PHOTOGRAPHY GRID */}
-      <section aria-label="Gallery collection" className="mx-auto max-w-6xl px-4 pb-20 sm:px-8 sm:pb-28">
+      <section
+        ref={gridTopRef}
+        aria-label="Gallery collection"
+        className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 sm:px-8 sm:pb-28"
+      >
         <motion.div
           layout
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 sm:gap-8 lg:gap-12"
         >
-          <AnimatePresence>
-            {filteredItems.map((item) => (
+          <AnimatePresence mode="popLayout">
+            {paginatedItems.map((item) => (
               <motion.article
                 key={item.id}
                 layout
@@ -170,6 +190,67 @@ export function GalleryView() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <nav
+            aria-label="Gallery pagination"
+            className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#ECE7DC] pt-8 sm:flex-row"
+          >
+            <p className="text-xs text-[#6E7569]">
+              Showing <span className="font-medium text-[#1C241B]">{startIndex + 1}</span>–
+              <span className="font-medium text-[#1C241B]">
+                {Math.min(startIndex + ITEMS_PER_PAGE, filteredItems.length)}
+              </span>{" "}
+              of <span className="font-medium text-[#1C241B]">{filteredItems.length}</span>
+            </p>
+
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => handlePageChange(safePage - 1)}
+                disabled={safePage === 1}
+                className="inline-flex items-center gap-1 rounded-full border border-[#ECE7DC] bg-white/85 px-3.5 py-2 text-xs font-medium text-[#1C241B] transition-colors hover:border-[#6d7835]/50 hover:text-[#6d7835] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+              >
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.75}>
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+                <span>Prev</span>
+              </button>
+
+              {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
+                const isCurrent = pageNum === safePage;
+                return (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => handlePageChange(pageNum)}
+                    aria-current={isCurrent ? "page" : undefined}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      isCurrent
+                        ? "bg-[#6d7835] text-white shadow-sm shadow-[#6d7835]/30"
+                        : "border border-[#ECE7DC] bg-white/85 text-[#1C241B] hover:border-[#6d7835]/50 hover:text-[#6d7835]"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={() => handlePageChange(safePage + 1)}
+                disabled={safePage === totalPages}
+                className="inline-flex items-center gap-1 rounded-full border border-[#ECE7DC] bg-white/85 px-3.5 py-2 text-xs font-medium text-[#1C241B] transition-colors hover:border-[#6d7835]/50 hover:text-[#6d7835] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+              >
+                <span>Next</span>
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.75}>
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </nav>
+        )}
       </section>
 
       {/* 3. PURE FULLSCREEN LIGHTBOX (DISTRACTION-FREE) */}

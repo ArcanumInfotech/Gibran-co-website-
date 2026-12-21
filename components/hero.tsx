@@ -132,7 +132,7 @@ export function Hero() {
               </h1>
 
               <motion.div
-                className="space-y-3"
+                className="space-y-4"
                 initial={reduced ? undefined : { opacity: 0, y: 20 }}
                 animate={reduced ? undefined : { opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, ease: EASE_EDITORIAL, delay: 0.75 }}
@@ -143,6 +143,14 @@ export function Hero() {
                 <p className="max-w-lg text-sm font-light leading-relaxed tracking-wide text-oliveMuted/90 sm:text-base">
                   Gibran &amp; Co. is a modern Lebanese deli built around the pleasure of feeding people well. An open kitchen, a generous table, and the instinct to pull up another chair.
                 </p>
+                <div className="border-l-2 border-warmGold pl-4 py-0.5">
+                  <p className="font-serif text-base sm:text-lg lg:text-xl font-medium tracking-wide text-oliveDark">
+                    Gibran is the inspiration.{" "}
+                    <span className="italic text-warmGold font-semibold">
+                      You are the &ldquo;&amp; Co.&rdquo;
+                    </span>
+                  </p>
+                </div>
               </motion.div>
 
               <motion.div

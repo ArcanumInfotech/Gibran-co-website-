@@ -233,24 +233,24 @@ export function AboutView() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          4. REGIONAL HOUSES & LOCATIONS
+          4. OUR HOUSE & LOCATION
       ───────────────────────────────────────────────────────────── */}
       <section className="relative py-20 lg:py-28 px-6 sm:px-8 lg:px-12 max-w-6xl mx-auto space-y-12">
         <div className="mx-auto max-w-2xl text-center space-y-3">
           <div className="inline-flex items-center justify-center gap-2 text-oliveDark">
             <PinIcon className="h-4 w-4 text-warmGold" />
-            <span className="eyebrow !text-oliveDark">Our Destinations</span>
+            <span className="eyebrow !text-oliveDark">Our Destination</span>
           </div>
           <h3 className="font-serif text-2xl sm:text-4xl font-normal text-oliveDark">
-            Visit Us in Bahrain, Abu Dhabi &amp; Beirut
+            Visit Us at Lulu Island, Abu Dhabi
           </h3>
           <p className="text-xs sm:text-sm font-light text-oliveMuted leading-relaxed">
-            Each house reflects the cultural soul of its neighborhood, designed with natural stone,
-            botanical foliage, and candlelit courtyard majlis.
+            Our house reflects the cultural soul of Abu Dhabi, designed with natural stone,
+            botanical foliage, and a candlelit courtyard majlis.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+        <div className="mx-auto max-w-lg">
           {restaurantLocations.map((loc) => (
             <div
               key={loc.id}
