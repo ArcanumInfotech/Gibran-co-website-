@@ -173,8 +173,8 @@ export function AboutView() {
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[#ECE7DC] shadow-xl">
               <Image
-                src="/images/truffle-bruschetta.jpg"
-                alt="Levantine culinary artistry"
+                src="/images/about-inspiration.jpg"
+                alt="Gibran & Co. charcoal-grilled kafta mishwiye with roasted vegetables, spiced bread, and biwaz"
                 fill
                 sizes="(max-width: 1024px) 100vw, 420px"
                 className="object-cover transition-transform duration-1000 hover:scale-105"

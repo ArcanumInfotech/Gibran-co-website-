@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { usePrefersReducedMotion } from "@/components/smooth-scroll-provider";
 
-const VIDEO_SRC = "/video/cake.mp4";
+const VIDEO_SRC = "/video/journey-plate.mp4";
 
 /**
- * The crossfaded clip is built to open on source frame 11 (frames 11..60
- * blended with 1..10), so this is the exact still the video's first frame
- * shows — the poster hands over to playback without a visible jump.
+ * First-frame poster extracted from the compressed journey clip so the
+ * poster hands over to playback without a visible jump.
  */
-const VIDEO_POSTER = "/Exquisite/ezgif-frame-011.jpg";
+const VIDEO_POSTER = "/images/journey-plate-poster.jpg";
 
 /** Warm ground behind the poster, and the reduced-motion end state. */
 const FALLBACK =
