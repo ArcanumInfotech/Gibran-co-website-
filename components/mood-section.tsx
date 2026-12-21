@@ -94,12 +94,12 @@ export function MoodSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.9, ease: EASE_EDITORIAL, delay: 0.6 }}
             >
-              <button type="button" className="btn-ghost group">
+              {/* <button type="button" className="btn-ghost group">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white pl-0.5 text-oliveDark transition-transform duration-500 ease-editorial group-hover:scale-110">
                   <PlayIcon className="h-3 w-3" />
                 </span>
                 Watch Our Story
-              </button>
+              </button> */}
             </motion.div>
 
             {/* Animated stat counters */}

@@ -96,7 +96,7 @@ export function Journey() {
                   </Link>
                 </Magnetic>
 
-                <button
+                {/* <button
                   type="button"
                   onClick={() => setIsStoryOpen(true)}
                   aria-haspopup="dialog"
@@ -107,7 +107,7 @@ export function Journey() {
                     <PlayIcon className="h-3 w-3" />
                   </span>
                   Watch Story
-                </button>
+                </button> */}
               </div>
 
               <JourneyIndicator

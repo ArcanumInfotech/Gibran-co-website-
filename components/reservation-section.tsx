@@ -1,18 +1,31 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRightIcon, ClockIcon, PhoneIcon } from "@/components/icons";
 import { EASE_EDITORIAL, Magnetic, SplitText, usePrefersReducedMotion } from "@/components/motion-primitives";
 
+const featuredDishes = [
+  {
+    src: "/assets/gallery/dishes/mixed-grill-platter.jpg",
+    title: "Grand Mixed Grill",
+    note: "Charcoal-seared skewers, warm bread & toum",
+  },
+  {
+    src: "/assets/gallery/dishes/arayes.jpg",
+    title: "Charcoal-Grilled Arayes",
+    note: "Crisp spiced lamb pita from the embers",
+  },
+  {
+    src: "/assets/gallery/dishes/lebanese-breakfast.jpg",
+    title: "Lebanese Table Spread",
+    note: "Labneh, halloumi, olives & warm flatbread",
+  },
+];
+
 export function ReservationSection() {
   const reduced = usePrefersReducedMotion();
-
-  const highlights = [
-    { label: "Instant Confirmation", note: "Immediate table reservation" },
-    { label: "Curated Pairings", note: "Cellar selections & mezza" },
-    { label: "Private Salons", note: "Bespoke events & dining" },
-  ];
 
   return (
     <section
@@ -52,24 +65,24 @@ export function ReservationSection() {
             className="mx-auto mt-4 sm:mt-6 max-w-2xl text-xs sm:text-base font-light leading-relaxed text-[#BCC6B8] tracking-wide px-2 sm:px-0"
           >
             Step into an atmosphere of unhurried elegance, candlelit ambiance, and
-            Levantine culinary poise. Reserve your table in advance for lunch or dinner
-            service across our regional houses.
+            Levantine culinary poise. Reserve your table in advance for breakfast, lunch or dinner
+            service at Lulu Island, Abu Dhabi.
           </motion.p>
 
-          {/* Highlights grid */}
+          {/* 3 Featured Dish Photos */}
           <motion.div
             initial={reduced ? undefined : "hidden"}
             whileInView={reduced ? undefined : "show"}
             viewport={{ once: true, margin: "-60px" }}
             variants={{
               hidden: {},
-              show: { transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
+              show: { transition: { staggerChildren: 0.12, delayChildren: 0.25 } },
             }}
-            className="mt-8 sm:mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-6"
+            className="mt-8 sm:mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6"
           >
-            {highlights.map((item) => (
+            {featuredDishes.map((dish) => (
               <motion.div
-                key={item.label}
+                key={dish.title}
                 variants={{
                   hidden: { opacity: 0, y: 20 },
                   show: {
@@ -78,14 +91,26 @@ export function ReservationSection() {
                     transition: { duration: 0.7, ease: EASE_EDITORIAL },
                   },
                 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 backdrop-blur-md transition-colors hover:border-warmGold/40 hover:bg-white/[0.07]"
+                className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md transition-colors hover:border-warmGold/40 hover:bg-white/[0.07]"
               >
-                <span className="block font-serif text-base font-semibold text-white">
-                  {item.label}
-                </span>
-                <span className="mt-1 block text-xs font-light text-[#9FA89D]">
-                  {item.note}
-                </span>
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <Image
+                    src={dish.src}
+                    alt={dish.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#161D15]/80 via-transparent to-transparent" />
+                </div>
+                <div className="p-4 text-left">
+                  <span className="block font-serif text-base font-semibold text-white">
+                    {dish.title}
+                  </span>
+                  <span className="mt-1 block text-xs font-light text-[#9FA89D]">
+                    {dish.note}
+                  </span>
+                </div>
               </motion.div>
             ))}
           </motion.div>
