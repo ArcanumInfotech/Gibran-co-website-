@@ -21,6 +21,7 @@ export function GalleryView() {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
   const gridTopRef = useRef<HTMLElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const filteredItems = galleryItems.filter((item) => {
     if (activeCategory === "all") return true;
@@ -317,9 +318,36 @@ export function GalleryView() {
               </svg>
             </button>
 
-            {/* Lightbox Media & Clean Title */}
-            <div
-              className="relative flex max-h-[85vh] max-w-[92vw] sm:max-w-4xl flex-col items-center justify-center px-2"
+            {/* Lightbox Media & Clean Title (supports swipe left/right on mobile) */}
+            <motion.div
+              key={selectedItem.id}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.25}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -50 || info.velocity.x < -400) {
+                  handleNext();
+                } else if (info.offset.x > 50 || info.velocity.x > 400) {
+                  handlePrev();
+                }
+              }}
+              onTouchStart={(e) => {
+                const t = e.touches[0];
+                if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+              }}
+              onTouchEnd={(e) => {
+                const start = touchStartRef.current;
+                const t = e.changedTouches[0];
+                touchStartRef.current = null;
+                if (!start || !t) return;
+                const dx = t.clientX - start.x;
+                const dy = t.clientY - start.y;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                  if (dx < 0) handleNext();
+                  else handlePrev();
+                }
+              }}
+              className="relative flex max-h-[85vh] max-w-[92vw] sm:max-w-4xl flex-col items-center justify-center px-2 touch-pan-y select-none"
               onClick={(e) => e.stopPropagation()}
             >
               {selectedItem.isVideo && selectedItem.videoSrc ? (
@@ -340,7 +368,8 @@ export function GalleryView() {
                 <img
                   src={selectedItem.src}
                   alt={selectedItem.headline}
-                  className="max-h-[68vh] sm:max-h-[75vh] w-auto max-w-full rounded object-contain shadow-2xl"
+                  draggable={false}
+                  className="max-h-[68vh] sm:max-h-[75vh] w-auto max-w-full rounded object-contain shadow-2xl pointer-events-none"
                 />
               )}
 
@@ -354,7 +383,7 @@ export function GalleryView() {
                   </p>
                 )}
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

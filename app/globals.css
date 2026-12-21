@@ -17,7 +17,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: auto; /* Lenis owns scrolling */
+    scroll-behavior: auto;
+    /* Lenis owns scrolling */
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
@@ -39,9 +40,11 @@
   html.lenis body {
     height: auto;
   }
+
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
   }
+
   .lenis.lenis-stopped {
     overflow: hidden;
   }
@@ -52,6 +55,7 @@
 
   /* Respect the OS setting globally — motion components also opt out. */
   @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -64,6 +68,7 @@
 }
 
 @layer components {
+
   /* Fluid editorial container.
      A single `max-width` cannot serve both a 1280 laptop and a 1920 desktop:
      capping at 1280 leaves 320px of dead space down each side of a 1080p
@@ -71,7 +76,8 @@
      with the viewport and the gutters scale alongside it, only stopping at
      a ceiling where the line length would start to feel stretched. */
   .shell {
-    --shell-max: 80rem; /* 1280px */
+    --shell-max: 80rem;
+    /* 1280px */
     --shell-gutter: 1.5rem;
 
     @apply mx-auto w-full;
@@ -87,27 +93,31 @@
 
   @media (min-width: 1024px) {
     .shell {
-      --shell-max: 84rem; /* 1344px */
+      --shell-max: 84rem;
+      /* 1344px */
       --shell-gutter: 3rem;
     }
   }
 
   @media (min-width: 1280px) {
     .shell {
-      --shell-max: 88rem; /* 1408px */
+      --shell-max: 88rem;
+      /* 1408px */
     }
   }
 
   @media (min-width: 1536px) {
     .shell {
-      --shell-max: 94rem; /* 1504px */
+      --shell-max: 94rem;
+      /* 1504px */
       --shell-gutter: 4rem;
     }
   }
 
   @media (min-width: 1920px) {
     .shell {
-      --shell-max: 102rem; /* 1632px */
+      --shell-max: 102rem;
+      /* 1632px */
       --shell-gutter: 5rem;
     }
   }
@@ -117,8 +127,7 @@
   }
 
   .btn-pill {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em]
-           transition-all duration-300 ease-editorial;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300 ease-editorial;
   }
 
   .btn-ink {
@@ -130,19 +139,19 @@
   }
 
   .btn-ghost {
-    @apply btn-pill border border-[#6d7835] bg-[#6d7835] text-white backdrop-blur-md
-           hover:border-[#5b642c] hover:bg-[#5b642c];
+    @apply btn-pill border border-[#6d7835] bg-[#6d7835] text-white backdrop-blur-md hover:border-[#5b642c] hover:bg-[#5b642c];
   }
 
   /* Tertiary "brass monastic" link — underline grows from the centre */
   .link-brass {
     @apply relative inline-block text-oliveDark;
   }
+
   .link-brass::after {
     content: "";
-    @apply absolute -bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-warmGold
-           transition-all duration-500 ease-editorial;
+    @apply absolute -bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-warmGold transition-all duration-500 ease-editorial;
   }
+
   .link-brass:hover::after,
   .link-brass:focus-visible::after {
     @apply w-full;
@@ -153,7 +162,7 @@
   }
 
   .dish-shadow {
-    @apply shadow-[0_10px_25px_-6px_rgba(28,36,27,0.07)];
+    box-shadow: 0 10px 25px -6px rgba(28, 36, 27, 0.07);
   }
 
   /* Architectural arch mask from the design system */
@@ -184,36 +193,108 @@
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: #FAF7F0;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #C5A880;
   border-radius: 9999px;
   border: 3px solid #FAF7F0;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #8A9A86;
 }
 
 /* Editorial Gallery Equalizer & Botanical Drift animations */
-@keyframes eq1 { 0%, 100% { height: 4px; } 50% { height: 16px; } }
-@keyframes eq2 { 0%, 100% { height: 14px; } 50% { height: 6px; } }
-@keyframes eq3 { 0%, 100% { height: 8px; } 50% { height: 20px; } }
-@keyframes eq4 { 0%, 100% { height: 18px; } 50% { height: 7px; } }
+@keyframes eq1 {
 
-.eq-bar-1 { animation: eq1 1s ease-in-out infinite; }
-.eq-bar-2 { animation: eq2 0.8s ease-in-out infinite; }
-.eq-bar-3 { animation: eq3 1.2s ease-in-out infinite; }
-.eq-bar-4 { animation: eq4 0.9s ease-in-out infinite; }
-.eq-paused * { animation-play-state: paused !important; height: 5px !important; }
+  0%,
+  100% {
+    height: 4px;
+  }
+
+  50% {
+    height: 16px;
+  }
+}
+
+@keyframes eq2 {
+
+  0%,
+  100% {
+    height: 14px;
+  }
+
+  50% {
+    height: 6px;
+  }
+}
+
+@keyframes eq3 {
+
+  0%,
+  100% {
+    height: 8px;
+  }
+
+  50% {
+    height: 20px;
+  }
+}
+
+@keyframes eq4 {
+
+  0%,
+  100% {
+    height: 18px;
+  }
+
+  50% {
+    height: 7px;
+  }
+}
+
+.eq-bar-1 {
+  animation: eq1 1s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation: eq2 0.8s ease-in-out infinite;
+}
+
+.eq-bar-3 {
+  animation: eq3 1.2s ease-in-out infinite;
+}
+
+.eq-bar-4 {
+  animation: eq4 0.9s ease-in-out infinite;
+}
+
+.eq-paused * {
+  animation-play-state: paused !important;
+  height: 5px !important;
+}
 
 @keyframes leafDrift {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(10px, -15px) rotate(4deg); }
-  100% { transform: translate(0, 0) rotate(0deg); }
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(10px, -15px) rotate(4deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
 }
-.leaf-float { animation: leafDrift 14s ease-in-out infinite; }
+
+.leaf-float {
+  animation: leafDrift 14s ease-in-out infinite;
+}
 
 /* Smooth, natural clockwise liquid soup swirl - fully hardware accelerated on mobile & iOS Safari */
 @-webkit-keyframes soupClockwise {
@@ -221,6 +302,7 @@
     -webkit-transform: rotate(0deg);
     transform: rotate(0deg);
   }
+
   100% {
     -webkit-transform: rotate(360deg);
     transform: rotate(360deg);
@@ -232,6 +314,7 @@
     -webkit-transform: rotate(0deg);
     transform: rotate(0deg);
   }
+
   100% {
     -webkit-transform: rotate(360deg);
     transform: rotate(360deg);
@@ -240,12 +323,27 @@
 
 /* Backwards compatibility & clean definitions */
 @-webkit-keyframes soupFluidSwirl {
-  0% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
-  100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+
+  100% {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
 }
+
 @keyframes soupFluidSwirl {
-  0% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
-  100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+
+  100% {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
 }
 
 .soup-swirl-motion {

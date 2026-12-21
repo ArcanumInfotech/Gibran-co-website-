@@ -14,7 +14,7 @@ type SmoothScrollContextValue = {
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   lenis: null,
-  scrollTo: () => {},
+  scrollTo: () => { },
 });
 
 /** Shared viewport flags so every animation honours the user's OS setting. */
@@ -94,7 +94,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
     const refresh = () => ScrollTrigger.refresh();
     const settle = window.setTimeout(refresh, 400);
-    document.fonts?.ready.then(refresh).catch(() => {});
+    document.fonts?.ready.then(refresh).catch(() => { });
     window.addEventListener("load", refresh);
 
     return () => {

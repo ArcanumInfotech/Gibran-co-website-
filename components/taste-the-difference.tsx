@@ -240,8 +240,16 @@ export function TasteTheDifference() {
               transition={{ duration: 0.9, ease: EASE_EDITORIAL }}
               className="relative w-full max-w-lg select-none"
             >
-              {/* Culinary feature image */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#ECE7DC] shadow-xl">
+              {/* Culinary feature image — gentle continuous float */}
+              <motion.div
+                animate={reduced ? undefined : { y: [0, -12, 0] }}
+                transition={{
+                  duration: 4.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#ECE7DC] shadow-[0_24px_48px_-12px_rgba(28,36,27,0.28)]"
+              >
                 <Image
                   src="/images/taste-feature.jpg"
                   alt="Gibran & Co. signature Levantine salad platter with spiced beef shawarma, crispy shoestring potatoes, pomegranate jewels, and tahini drizzle"
@@ -250,7 +258,7 @@ export function TasteTheDifference() {
                   priority
                   className="relative z-10 h-full w-full object-cover pointer-events-none select-none"
                 />
-              </div>
+              </motion.div>
 
               {/* Fresh • Seasonal • Local Badge */}
               <motion.div
