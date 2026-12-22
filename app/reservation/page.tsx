@@ -3,9 +3,12 @@ import { Footer } from "@/components/footer";
 import { ReservationView } from "@/components/reservation/reservation-view";
 
 export const metadata = {
-  title: "Reserve Your Table · GIBRAN & CO. Haute Cuisine",
+  title: "Reserve a Table in Lulu Island, Abu Dhabi",
   description:
-    "Indulge in an unforgettable dining experience. Book your table in advance and let us take care of the rest.",
+    "Book your table at Gibran & Co., Lulu Island, Abu Dhabi. Reserve lunch, dinner, or private dining directly via WhatsApp concierge.",
+  alternates: {
+    canonical: "/reservation",
+  },
 };
 
 export default function ReservationPage() {
