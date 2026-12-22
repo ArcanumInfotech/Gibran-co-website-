@@ -9,6 +9,7 @@ import { corporateProfile } from "@/lib/data";
 import { ArrowRightIcon } from "@/components/icons";
 import { AboutValuesSection } from "./about-values-section";
 import { AboutDestinationSection } from "./about-destination-section";
+import { RestaurantFaqSection } from "@/components/seo/restaurant-faq-section";
 
 export function AboutView() {
   const reduced = usePrefersReducedMotion();
@@ -190,9 +191,10 @@ export function AboutView() {
 
       {/* 3. VISION, MISSION & CORE VALUES (CORPORATE PROFILE) */}
       <AboutValuesSection />
-
       {/* 4. OUR HOUSE & LOCATION */}
       <AboutDestinationSection />
+      {/* 5. FREQUENTLY ASKED QUESTIONS (AEO / GEO) */}
+      <RestaurantFaqSection />
     </div>
   );
 }

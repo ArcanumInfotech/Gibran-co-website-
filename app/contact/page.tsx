@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ContactView } from "@/components/contact/contact-view";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 
 export const metadata: Metadata = {
   title: "Contact & Reservations Concierge — Lulu Island, Abu Dhabi",
@@ -22,6 +23,12 @@ export default function ContactPage() {
   return (
     <>
       <Header />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ]}
+      />
       <main id="main">
         <ContactView />
       </main>

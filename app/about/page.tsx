@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { AboutView } from "@/components/about/about-view";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 
 export const metadata: Metadata = {
   title: "About Us — Modern Lebanese Deli in Lulu Island, Abu Dhabi",
@@ -22,6 +23,12 @@ export default function AboutPage() {
   return (
     <>
       <Header />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ]}
+      />
       <main id="main">
         <AboutView />
       </main>

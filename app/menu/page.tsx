@@ -3,6 +3,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MenuContent } from "@/components/menu/menu-content";
 import { getRestaurantMenuState } from "@/lib/rms-menu";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -27,6 +28,12 @@ export default async function MenuPage() {
   return (
     <>
       <Header />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Menu", path: "/menu" },
+        ]}
+      />
       <main className="grain relative min-h-screen bg-[#FAF7F0] pt-6 pb-24">
         <Suspense fallback={<div className="min-h-screen" />}>
           <MenuContent initialMenuState={initialMenuState} />
