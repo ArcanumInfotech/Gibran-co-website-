@@ -10,15 +10,18 @@ import {
   type SelectedDishItem,
 } from "@/lib/table-selection";
 import {
-  DEFAULT_MENU_GROUPS,
-  DEFAULT_MENU_SUBGROUPS,
-  DEFAULT_MENU_ITEMS,
-  FULL_MENU_CATEGORIES,
   type DietaryTag,
   type MenuItem,
   type MenuGroup,
   type MenuSubgroup,
 } from "@/lib/full-menu-data";
+
+const EMPTY_GROUP_FALLBACK: MenuGroup = {
+  id: "",
+  name: "Menu",
+  order: 0,
+  description: "",
+};
 import { subscribeToFirebaseMenu, type MenuDataState } from "@/lib/firebase-menu";
 import {
   filterAndSortMenuDishes,
@@ -36,22 +39,20 @@ export function useMenuContentState(initialMenuState?: MenuDataState | null) {
       return initialMenuState;
     }
     return {
-      groups: DEFAULT_MENU_GROUPS,
-      subgroups: DEFAULT_MENU_SUBGROUPS,
-      items: DEFAULT_MENU_ITEMS,
-      categories: FULL_MENU_CATEGORIES,
+      groups: [],
+      subgroups: [],
+      items: [],
+      categories: [],
     };
   });
 
   const [activeGroupId, setActiveGroupId] = useState<string>(() => {
-    if (initialMenuState?.groups && initialMenuState.groups.length > 0) {
-      return initialMenuState.groups[0].id;
-    }
-    return "86";
+    return initialMenuState?.groups?.[0]?.id || "";
   });
   const [activeSubgroupId, setActiveSubgroupId] = useState<string>("all");
-  const [openGroupIds, setOpenGroupIds] = useState<Record<string, boolean>>({
-    "86": true, food: true, "87": true, beverages: true, "88": true, desserts: true,
+  const [openGroupIds, setOpenGroupIds] = useState<Record<string, boolean>>(() => {
+    const firstId = initialMenuState?.groups?.[0]?.id || "";
+    return firstId ? { [firstId]: true } : {};
   });
 
   const [activeDietary, setActiveDietary] = useState<DietaryTag>("All");
@@ -99,7 +100,7 @@ export function useMenuContentState(initialMenuState?: MenuDataState | null) {
     if (match) {
       setActiveGroupId(match.groupId);
       setActiveSubgroupId(match.subgroupId);
-      setOpenGroupIds((prev) => ({ ...prev, [match.groupId]: true }));
+      setOpenGroupIds({ [match.groupId]: true });
     }
   }, [categoryParam, menuState.groups, menuState.subgroups]);
 
@@ -113,7 +114,7 @@ export function useMenuContentState(initialMenuState?: MenuDataState | null) {
   }, [dishParam, menuState.items]);
 
   const toggleGroupOpen = (groupId: string) => {
-    setOpenGroupIds((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+    setOpenGroupIds((prev) => ({ [groupId]: !prev[groupId] }));
   };
 
   const handleSelectSubgroup = (groupId: string, subgroupId: string) => {
@@ -133,7 +134,7 @@ export function useMenuContentState(initialMenuState?: MenuDataState | null) {
         (g) => g.id === activeGroupId || g.name.toLowerCase() === activeGroupId.toLowerCase()
       ) ||
       menuState.groups[0] ||
-      DEFAULT_MENU_GROUPS[0]
+      EMPTY_GROUP_FALLBACK
     );
   }, [menuState.groups, activeGroupId]);
 

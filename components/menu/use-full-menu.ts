@@ -9,10 +9,6 @@ import {
   type SelectedDishItem,
 } from "@/lib/table-selection";
 import {
-  DEFAULT_MENU_GROUPS,
-  DEFAULT_MENU_SUBGROUPS,
-  DEFAULT_MENU_ITEMS,
-  FULL_MENU_CATEGORIES,
   type DietaryTag,
   type MenuItem,
   type MenuGroup,
@@ -20,20 +16,24 @@ import {
 } from "@/lib/full-menu-data";
 import { subscribeToFirebaseMenu, type MenuDataState } from "@/lib/firebase-menu";
 
+const EMPTY_GROUP_FALLBACK: MenuGroup = {
+  id: "",
+  name: "Menu",
+  order: 0,
+  description: "",
+};
+
 export function useFullMenuState() {
   const [menuState, setMenuState] = useState<MenuDataState>({
-    groups: DEFAULT_MENU_GROUPS,
-    subgroups: DEFAULT_MENU_SUBGROUPS,
-    items: DEFAULT_MENU_ITEMS,
-    categories: FULL_MENU_CATEGORIES,
+    groups: [],
+    subgroups: [],
+    items: [],
+    categories: [],
   });
 
-  const [activeGroupId, setActiveGroupId] = useState<string>("food");
+  const [activeGroupId, setActiveGroupId] = useState<string>("");
   const [activeSubgroupId, setActiveSubgroupId] = useState<string>("all");
-  const [openGroupIds, setOpenGroupIds] = useState<Record<string, boolean>>({
-    food: true,
-    beverages: true,
-  });
+  const [openGroupIds, setOpenGroupIds] = useState<Record<string, boolean>>({});
   const [activeDietary, setActiveDietary] = useState<DietaryTag>("All");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [selectedDishes, setSelectedDishes] = useState<SelectedDishItem[]>([]);
@@ -56,7 +56,6 @@ export function useFullMenuState() {
 
   const toggleGroupOpen = (groupId: string) => {
     setOpenGroupIds((prev) => ({
-      ...prev,
       [groupId]: !prev[groupId],
     }));
   };
@@ -67,7 +66,7 @@ export function useFullMenuState() {
         (g) => g.id === activeGroupId || g.name.toLowerCase() === activeGroupId.toLowerCase()
       ) ||
       menuState.groups[0] ||
-      DEFAULT_MENU_GROUPS[0]
+      EMPTY_GROUP_FALLBACK
     );
   }, [menuState.groups, activeGroupId]);
 

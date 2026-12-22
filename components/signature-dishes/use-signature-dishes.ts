@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { signatureDishes } from "@/lib/data";
 import { subscribeToFirebaseMenu, type MenuDataState } from "@/lib/firebase-menu";
 
 export function useSignatureDishesCarousel() {
@@ -23,10 +22,19 @@ export function useSignatureDishesCarousel() {
 
   const displayDishes = useMemo(() => {
     if (!menuState || !menuState.items || menuState.items.length === 0) {
-      return signatureDishes;
+      return [];
     }
     const currency = menuState.brand?.currency || "AED";
-    const sorted = [...menuState.items].sort((a, b) => {
+    const signatureOnly = menuState.items.filter(
+      (it) =>
+        it.isSignature === true ||
+        it.badge?.toUpperCase().includes("SIGNATURE") ||
+        it.categoryName?.toLowerCase().includes("signature") ||
+        it.subgroupName?.toLowerCase().includes("signature") ||
+        it.name.toLowerCase().includes("signature")
+    );
+
+    const sorted = [...signatureOnly].sort((a, b) => {
       const orderA =
         a.dmOrder !== null && a.dmOrder !== undefined ? a.dmOrder : parseInt(a.id, 10) || 999;
       const orderB =
@@ -34,21 +42,14 @@ export function useSignatureDishesCarousel() {
       return orderA - orderB;
     });
 
-    return sorted.map((it) => {
-      let tag = it.badge || "Specialty";
-      if (it.rawDietary?.isSpicy) tag = "Spicy";
-      else if (it.rawDietary?.isVeg) tag = "Vegetarian";
-      else if (it.isSignature) tag = "Signature";
-
-      return {
-        id: it.id,
-        name: it.name,
-        description: it.description || `Freshly prepared ${it.name} made to order.`,
-        price: `${currency} ${Number(it.price).toFixed(2)}`,
-        image: it.image || "/images/dish-chicken.jpg",
-        tag,
-      };
-    });
+    return sorted.map((it) => ({
+      id: it.id,
+      name: it.name,
+      description: it.description || `Freshly prepared ${it.name} made to order.`,
+      price: `${currency} ${Number(it.price).toFixed(2)}`,
+      image: it.image || "",
+      tag: "Signature",
+    }));
   }, [menuState]);
 
   useEffect(() => {

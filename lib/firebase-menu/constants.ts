@@ -1,10 +1,6 @@
 import { doc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import {
-  DEFAULT_MENU_GROUPS,
-  DEFAULT_MENU_SUBGROUPS,
-  DEFAULT_MENU_ITEMS,
-  buildCategoriesFromGroups,
   type MenuGroup,
   type MenuSubgroup,
   type MenuItem,
@@ -33,7 +29,7 @@ export interface MenuDataState {
 }
 
 export const MENU_DOC_REF = () => doc(db, "restaurant", "menu");
-export const LOCAL_STORAGE_KEY = "rms_menu_live_v5";
+export const LOCAL_STORAGE_KEY = "rms_menu_live_v7";
 
 export const LEGACY_DUMMY_NAMES = new Set([
   "pizza",
@@ -58,18 +54,14 @@ export const LEGACY_DUMMY_NAMES = new Set([
 ]);
 
 export const INITIAL_DEFAULT_STATE: MenuDataState = {
-  groups: DEFAULT_MENU_GROUPS,
-  subgroups: DEFAULT_MENU_SUBGROUPS,
-  items: DEFAULT_MENU_ITEMS,
-  categories: buildCategoriesFromGroups(
-    DEFAULT_MENU_GROUPS,
-    DEFAULT_MENU_SUBGROUPS,
-    DEFAULT_MENU_ITEMS
-  ),
+  groups: [],
+  subgroups: [],
+  items: [],
+  categories: [],
   brand: {
     id: 1,
-    code: "TFC001",
-    name: "Taste Fried Chicken",
+    code: "GBC",
+    name: "Gibran & Co.",
     currency: "AED",
     logo: null,
   },

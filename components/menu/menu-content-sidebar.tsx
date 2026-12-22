@@ -34,6 +34,7 @@ export function MenuContentSidebar({
   return (
     <aside className="w-full shrink-0 lg:w-[280px] xl:w-[300px] lg:sticky lg:top-24 lg:self-start z-20">
       <motion.div
+        data-lenis-prevent="true"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}

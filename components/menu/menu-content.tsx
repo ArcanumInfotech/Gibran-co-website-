@@ -93,7 +93,7 @@ export function MenuContent({
               onChangeGroup={(nextG) => {
                 state.setActiveGroupId(nextG);
                 state.setActiveSubgroupId("all");
-                state.setOpenGroupIds((prev) => ({ ...prev, [nextG]: true }));
+                state.setOpenGroupIds({ [nextG]: true });
               }}
               onChangeSubgroup={state.setActiveSubgroupId}
               onChangeDietary={state.setActiveDietary}

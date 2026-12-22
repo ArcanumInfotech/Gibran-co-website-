@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { MenuItem } from "@/lib/full-menu-data";
 import { useSmoothScroll } from "@/components/smooth-scroll-provider";
 import { DishModalDetails } from "./dish-modal-details";
+import { DishPlaceholder } from "./dish-placeholder";
 
 export function DishModal({
   dish,
@@ -100,13 +101,17 @@ export function DishModal({
 
           {/* Dish Image */}
           <div className="relative h-52 sm:h-64 w-full bg-[#EFE9DC]">
-            <Image
-              src={dish.image}
-              alt={dish.name}
-              fill
-              unoptimized
-              className="object-cover"
-            />
+            {dish.image ? (
+              <Image
+                src={dish.image}
+                alt={dish.name}
+                fill
+                unoptimized
+                className="object-cover"
+              />
+            ) : (
+              <DishPlaceholder />
+            )}
             {dish.badge && (
               <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold tracking-widest text-[#1C241B] uppercase shadow-md backdrop-blur-sm">
                 {dish.badge}

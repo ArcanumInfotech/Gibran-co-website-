@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { EASE_EDITORIAL } from "@/components/motion-primitives";
 import { ArrowRightIcon } from "@/components/icons";
+import { DishPlaceholder } from "@/components/menu/dish-placeholder";
 
 export interface SignatureDishCardItem {
   id: string;
@@ -42,14 +43,18 @@ export function SignatureDishCard({
       >
         <div>
           <div className="relative mb-3 sm:mb-4 h-40 xs:h-44 sm:h-52 w-full overflow-hidden rounded-xl bg-sand select-none">
-            <Image
-              src={dish.image}
-              alt={dish.name}
-              fill
-              draggable={false}
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, calc(100vw - 3rem)"
-              className="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105 pointer-events-none select-none"
-            />
+            {dish.image ? (
+              <Image
+                src={dish.image}
+                alt={dish.name}
+                fill
+                draggable={false}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, calc(100vw - 3rem)"
+                className="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105 pointer-events-none select-none"
+              />
+            ) : (
+              <DishPlaceholder />
+            )}
             <AnimatePresence>
               {dish.tag && (
                 <motion.span

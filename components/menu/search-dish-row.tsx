@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { MenuItem } from "@/lib/full-menu-data";
+import { DishPlaceholder } from "./dish-placeholder";
 
 export function SearchDishRow({
   item,
@@ -17,7 +18,11 @@ export function SearchDishRow({
     >
       <div className="flex items-center gap-3">
         <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[#EFE9DD]">
-          <Image src={item.image} alt={item.name} fill className="object-cover" />
+          {item.image ? (
+            <Image src={item.image} alt={item.name} fill className="object-cover" />
+          ) : (
+            <DishPlaceholder compact />
+          )}
         </div>
         <div>
           <div className="flex items-center gap-2">

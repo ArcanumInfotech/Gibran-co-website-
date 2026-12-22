@@ -1,4 +1,4 @@
-import { getDoc, setDoc, onSnapshot } from "firebase/firestore";
+import { getDoc, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { type MenuItem } from "@/lib/full-menu-data";
 import { type MenuDataState, MENU_DOC_REF, INITIAL_DEFAULT_STATE } from "./constants";
@@ -54,16 +54,6 @@ export async function getMenuFromFirebase(): Promise<MenuDataState> {
       const state = normalizeFirestoreData(snap.data());
       saveLocalStoredState(state);
       return state;
-    } else {
-      await setDoc(MENU_DOC_REF(), {
-        groups: INITIAL_DEFAULT_STATE.groups,
-        subgroups: INITIAL_DEFAULT_STATE.subgroups,
-        items: [],
-        categories: INITIAL_DEFAULT_STATE.categories,
-        updatedAt: Date.now(),
-      });
-      saveLocalStoredState(INITIAL_DEFAULT_STATE);
-      return INITIAL_DEFAULT_STATE;
     }
   } catch (err) {
     console.warn("Firestore menu fetch fallback:", err);
@@ -101,7 +91,7 @@ export function subscribeToFirebaseMenu(
   onUpdate: (state: MenuDataState) => void
 ): () => void {
   const cached = getLocalStoredState();
-  onUpdate(cached || INITIAL_DEFAULT_STATE);
+  if (cached) onUpdate(cached);
 
   let isDestroyed = false;
   let lastItemFingerprint = cached

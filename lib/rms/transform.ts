@@ -7,27 +7,6 @@ import {
 } from "@/lib/full-menu-data";
 import type { MenuDataState, RMSMenuData } from "./types";
 
-const DEFAULT_DISH_DESCRIPTIONS: Record<string, string> = {
-  "zinger burger":
-    "Crisp golden fried chicken fillet with fiery seasoning, layered with chilled iceberg lettuce and house toum mayo on a toasted brioche bun.",
-  "classic chicken burger":
-    "Tender seasoned chicken fillet flame-seared, topped with crisp garden greens, sweet pickles, and signature house deli dressing.",
-  "spicy chicken burger":
-    "Spicy hand-breaded chicken breast tossed in Aleppo chili rub, smoked paprika aioli, and pickled peppers on artisan bun.",
-  "double beef burger":
-    "Double prime smashed beef patties with caramelized sweet shallots, melted aged cheddar, and house mustard glaze.",
-  "french fries":
-    "Triple-cooked golden potato batons lightly dusted with wild Mediterranean sumac and sea salt, served with garlic dip.",
-  "chicken tikka":
-    "Boneless chicken morsels steeped in aromatic yogurt, coriander, and crushed spices, char-grilled to tender perfection.",
-  "fried chicken 2 pcs":
-    "Two pieces of crunchy heritage spiced fried chicken, ultra crisp on the outside, juicy within, served with house dip.",
-  "iced coffee":
-    "Slow-extracted cold brew poured over artisan ice cubes with condensed cardamom cream and freshly frothed milk.",
-  "chocolate brownie":
-    "Warm Belgian dark chocolate fudge brownie with molten center, topped with roasted Aleppo pistachios and vanilla cream.",
-};
-
 export function transformRMSToMenuState(rmsData: RMSMenuData): MenuDataState {
   const currency = rmsData.brand?.currency || "AED";
   const sortedCategories = [...(rmsData.categories || [])].sort(
@@ -49,7 +28,7 @@ export function transformRMSToMenuState(rmsData: RMSMenuData): MenuDataState {
       code: cat.code,
       name: groupName,
       nameLocal: cat.nameLocal,
-      description: cat.description || `Artisanal ${groupName.toLowerCase()} selections crafted to order.`,
+      description: cat.description || "",
       descLocal: cat.descLocal,
       order: cat.order || catIdx + 1,
     });
@@ -75,7 +54,7 @@ export function transformRMSToMenuState(rmsData: RMSMenuData): MenuDataState {
           groupId,
           name: subName,
           nameLocal: null,
-          description: `Freshly prepared ${subName.toLowerCase()} made with authentic ingredients.`,
+          description: "",
           order: subgroups.filter((s) => s.groupId === groupId).length + 1,
         });
       }
@@ -84,21 +63,14 @@ export function transformRMSToMenuState(rmsData: RMSMenuData): MenuDataState {
       if (it.dietary?.isVegan) dietary.push("Vegan");
       if (it.dietary?.isHalal) dietary.push("Halal");
       if (it.dietary?.isSpicy) dietary.push("Spicy");
-      if (it.price >= 20 || it.code === "ZB001") dietary.push("Chef's Selection");
 
-      let badge = "POPULAR";
-      if (it.dietary?.isSpicy) badge = "SPICY";
-      else if (it.dietary?.isVeg) badge = "VEGETARIAN";
-      else if (it.price >= 25) badge = "SIGNATURE";
-      else if (it.name.toLowerCase().includes("zinger") || it.name.toLowerCase().includes("tikka")) {
-        badge = "CHEF'S PICK";
-      } else if (it.code.endsWith("01")) badge = "HOUSE FAVOURITE";
+      const rawSig = Boolean((it as { isSignature?: boolean }).isSignature);
+      const rawBadge = ((it as { badge?: string }).badge || "").trim();
+      const isSignature = rawSig || rawBadge.toLowerCase().includes("signature");
 
-      const lowerName = it.name.toLowerCase().trim();
-      const description =
-        it.description?.trim() ||
-        DEFAULT_DISH_DESCRIPTIONS[lowerName] ||
-        `Freshly prepared ${it.name} made with handpicked ingredients and distinct spices.`;
+      if (isSignature) dietary.push("Chef's Selection");
+
+      const description = it.description?.trim() || "";
 
       const image =
         it.image && it.image.trim().length > 0
@@ -122,8 +94,8 @@ export function transformRMSToMenuState(rmsData: RMSMenuData): MenuDataState {
         groupName,
         subgroupId: subId,
         subgroupName: subName,
-        badge,
-        isSignature: it.price >= 20 || it.code === "ZB001",
+        badge: rawBadge,
+        isSignature,
         image,
         images: it.images || [],
         dietary,

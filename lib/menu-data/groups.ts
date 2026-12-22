@@ -42,10 +42,11 @@ function getCategoryBanner(name: string): string {
  * Builds standard MenuCategoryData array dynamically from Groups, Subgroups, and Dishes.
  */
 export function buildCategoriesFromGroups(
-  groups: MenuGroup[] = DEFAULT_MENU_GROUPS,
-  subgroups: MenuSubgroup[] = DEFAULT_MENU_SUBGROUPS,
+  groups: MenuGroup[] = [],
+  subgroups: MenuSubgroup[] = [],
   items: MenuItem[] = []
 ): MenuCategoryData[] {
+  if (groups.length === 0) return [];
   if (!subgroups || subgroups.length === 0) {
     const sortedItems = [...items].sort((a, b) => (a.dmOrder ?? 999) - (b.dmOrder ?? 999));
     return [
@@ -55,10 +56,10 @@ export function buildCategoriesFromGroups(
         icon: "signatures",
         count: sortedItems.length,
         order: 1,
-        eyebrow: "TASTE FRIED CHICKEN",
+        eyebrow: "GIBRAN & CO.",
         title: "Digital Menu",
         subtitle: "Explore our freshly prepared creations",
-        collectionBadge: "TFC MENU",
+        collectionBadge: "MENU",
         bannerImage: "/images/dish-chicken.jpg",
         items: sortedItems,
       },
@@ -86,7 +87,7 @@ export function buildCategoriesFromGroups(
         icon: getCategoryIcon(group.name),
         count: groupItems.length,
         order: group.order || grpIdx + 1,
-        eyebrow: "TASTE FRIED CHICKEN",
+        eyebrow: "GIBRAN & CO.",
         title: group.name,
         subtitle: group.description || `Freshly prepared ${group.name.toLowerCase()} crafted to order.`,
         collectionBadge: `${group.name.toUpperCase()} SELECTION`,

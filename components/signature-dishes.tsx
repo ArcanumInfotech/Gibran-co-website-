@@ -95,25 +95,36 @@ export function SignatureDishes() {
         >
 
           {/* Track */}
-          <div
-            ref={trackRef}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Signature dishes"
-            tabIndex={0}
-            onKeyDown={onKeyDown}
-            className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden px-6 pb-4 outline-none scroll-smooth lg:-mx-12 lg:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overscroll-x-contain overscroll-y-none"
-            style={{ touchAction: "pan-x pan-y" }}
-          >
-            {displayDishes.map((dish, i) => (
-              <SignatureDishCard
-                key={dish.id + i}
-                dish={dish}
-                index={i}
-                total={displayDishes.length}
-              />
-            ))}
-          </div>
+          {displayDishes.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-[#D5C9B3] bg-white/70 p-10 text-center">
+              <p className="font-serif text-xl text-oliveDark">
+                No signature dishes are marked in RMS yet.
+              </p>
+              <p className="mt-2 text-xs text-oliveMuted">
+                Mark a dish as Signature (or add items to a Signature category in RMS) to feature them here.
+              </p>
+            </div>
+          ) : (
+            <div
+              ref={trackRef}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Signature dishes"
+              tabIndex={0}
+              onKeyDown={onKeyDown}
+              className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden px-6 pb-4 outline-none scroll-smooth lg:-mx-12 lg:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overscroll-x-contain overscroll-y-none"
+              style={{ touchAction: "pan-x pan-y" }}
+            >
+              {displayDishes.map((dish, i) => (
+                <SignatureDishCard
+                  key={dish.id + i}
+                  dish={dish}
+                  index={i}
+                  total={displayDishes.length}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Progress rail */}

@@ -7,10 +7,12 @@ const DEFAULT_API_KEY =
   "rms_ext_eyJjb21wYW55SWQiOjY0LCJkaXZpc2lvbklkIjpudWxsLCJjb21wYW55Q29kZSI6IlRGQzAwMSIsIm5hbWUiOiJPZmZpY2lhbCBXZWJzaXRlIiwic2NvcGUiOiJjYXRhbG9nOnJlYWQiLCJjcmVhdGVkQXQiOjE3OTU0MjU5ODE4NzJ9.NTiogfhQa4TY4hLStwgyfyoe51v8xMTbCi72IF_y65o";
 
 export function getRMSConfig() {
-  const baseUrl =
+  const rawUrl =
     process.env.RMS_EXTERNAL_API_URL ||
     process.env.NEXT_PUBLIC_RMS_EXTERNAL_API_URL ||
     DEFAULT_API_URL;
+  // Normalize base URL: strip trailing slashes and accidental trailing `/menu`
+  const baseUrl = rawUrl.trim().replace(/\/+$/, "").replace(/\/menu$/i, "");
   const apiKey =
     process.env.RMS_EXTERNAL_API_KEY ||
     process.env.NEXT_PUBLIC_RMS_EXTERNAL_API_KEY ||

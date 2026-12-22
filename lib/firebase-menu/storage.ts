@@ -1,8 +1,5 @@
 import { setDoc } from "firebase/firestore";
 import {
-  DEFAULT_MENU_GROUPS,
-  DEFAULT_MENU_SUBGROUPS,
-  DEFAULT_MENU_ITEMS,
   buildCategoriesFromGroups,
   type MenuGroup,
   type MenuSubgroup,
@@ -19,7 +16,7 @@ export function getLocalStoredState(): MenuDataState | null {
   if (typeof window === "undefined") return null;
   try {
     // Purge legacy caches that held dummy dishes
-    ["tfc_menu_live_v3", "tfc_menu_live_v2", "gibran_menu_live_v1"].forEach((k) => {
+    ["tfc_menu_live_v3", "tfc_menu_live_v2", "gibran_menu_live_v1", "rms_menu_live_v6"].forEach((k) => {
       try {
         localStorage.removeItem(k);
       } catch {}
@@ -62,43 +59,26 @@ export function saveLocalStoredState(state: MenuDataState): void {
 export function normalizeFirestoreData(
   data: Record<string, unknown> | undefined
 ): MenuDataState {
-  const groups: MenuGroup[] =
-    Array.isArray(data?.groups) && (data.groups as MenuGroup[]).length > 0
-      ? (data.groups as MenuGroup[])
-      : DEFAULT_MENU_GROUPS;
+  const groups: MenuGroup[] = Array.isArray(data?.groups) ? (data.groups as MenuGroup[]) : [];
 
-  const subgroups: MenuSubgroup[] =
-    Array.isArray(data?.subgroups) && (data.subgroups as MenuSubgroup[]).length > 0
-      ? (data.subgroups as MenuSubgroup[])
-      : DEFAULT_MENU_SUBGROUPS;
+  const subgroups: MenuSubgroup[] = Array.isArray(data?.subgroups)
+    ? (data.subgroups as MenuSubgroup[])
+    : [];
 
   let items: MenuItem[] = Array.isArray(data?.items) ? (data.items as MenuItem[]) : [];
 
   items = items.map((it) => {
-    const sub = subgroups.find((s) => s.id === it.subgroupId) || subgroups[0];
-    const grp = groups.find((g) => g.id === it.groupId || g.id === sub?.groupId) || groups[0];
-
-    let validImage = it.image;
-    if (!validImage || validImage.startsWith("/uploads/")) {
-      const lowerName = (it.name || "").toLowerCase();
-      if (lowerName.includes("chocolate") || lowerName.includes("brownie") || lowerName.includes("cake")) {
-        validImage = "/images/dish-lava-cake.jpg";
-      } else if (lowerName.includes("coffee") || lowerName.includes("drink")) {
-        validImage = "/assets/gallery/roastery-cezve.jpg";
-      } else if (lowerName.includes("fries")) {
-        validImage = "/images/crispy-calamari.jpg";
-      } else {
-        validImage = "/images/dish-chicken.jpg";
-      }
-    }
+    const sub = subgroups.find((s) => s.id === it.subgroupId);
+    const grp = groups.find((g) => g.id === it.groupId || g.id === sub?.groupId);
+    const validImage = it.image && !it.image.startsWith("/uploads/") ? it.image : "";
 
     return {
       ...it,
       image: validImage,
-      groupId: it.groupId || grp?.id || "86",
-      groupName: it.groupName || grp?.name || "Food",
-      subgroupId: it.subgroupId || sub?.id || "93",
-      subgroupName: it.subgroupName || sub?.name || "Burgers",
+      groupId: it.groupId || grp?.id || "",
+      groupName: it.groupName || grp?.name || "",
+      subgroupId: it.subgroupId || sub?.id || "",
+      subgroupName: it.subgroupName || sub?.name || "",
     };
   });
 
@@ -110,16 +90,12 @@ export function normalizeFirestoreData(
     return true;
   });
 
-  if (items.length === 0) {
-    items = DEFAULT_MENU_ITEMS;
-  }
-
   const categories = buildCategoriesFromGroups(groups, subgroups, items);
 
   const brand = (data?.brand as MenuDataState["brand"]) || {
     id: 1,
-    code: "TFC001",
-    name: "Taste Fried Chicken",
+    code: "GBC",
+    name: "Gibran & Co.",
     currency: "AED",
     logo: null,
   };

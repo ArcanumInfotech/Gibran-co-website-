@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { MenuItem } from "@/lib/full-menu-data";
 import type { SelectedDishItem } from "@/lib/table-selection";
+import { DishPlaceholder } from "./dish-placeholder";
 
 export function FullMenuDishCard({
   dish,
@@ -32,14 +33,18 @@ export function FullMenuDishCard({
       className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#ECE5D6] bg-white p-3.5 shadow-xs transition-all duration-300 hover:shadow-md hover:border-[#D5CDBC]"
     >
       <div className="relative mb-3 h-44 w-full overflow-hidden rounded-xl bg-[#F2EDE2] sm:h-48">
-        <Image
-          src={dish.image}
-          alt={dish.name}
-          fill
-          unoptimized
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
-          className="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-        />
+        {dish.image ? (
+          <Image
+            src={dish.image}
+            alt={dish.name}
+            fill
+            unoptimized
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
+            className="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+          />
+        ) : (
+          <DishPlaceholder />
+        )}
 
         {dish.badge && (
           <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-bold tracking-wider text-[#1C241B] uppercase shadow-xs backdrop-blur-sm">

@@ -114,7 +114,7 @@ export function FullMenuView({
               onChangeGroup={(nextG) => {
                 setActiveGroupId(nextG);
                 setActiveSubgroupId("all");
-                setOpenGroupIds((prev) => ({ ...prev, [nextG]: true }));
+                setOpenGroupIds({ [nextG]: true });
               }}
               onChangeSubgroup={setActiveSubgroupId}
               onChangeDietary={setActiveDietary}

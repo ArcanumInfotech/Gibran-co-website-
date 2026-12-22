@@ -23,6 +23,7 @@ export function FullMenuSidebar({
   return (
     <aside className="w-full shrink-0 lg:w-64 xl:w-72 lg:sticky lg:top-24 lg:self-start z-20">
       <div
+        data-lenis-prevent="true"
         className="rounded-3xl border border-[#ECE5D6] bg-[#F4EFE6] p-4 sm:p-5 lg:p-6 shadow-xs lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain"
         style={{
           scrollbarWidth: "thin",
