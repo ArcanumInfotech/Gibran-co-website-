@@ -8,9 +8,12 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = {
-  title: "Our Menu · GIBRAN & CO.",
+  title: "Lebanese Menu — Mezza, Grills & Coffee in Abu Dhabi",
   description:
-    "A curated selection of authentic flavors and chef creations.",
+    "Explore the Gibran & Co. menu in Lulu Island, Abu Dhabi — freshly baked breads, traditional mezza, charcoal grills, burgers, and Lebanese coffee.",
+  alternates: {
+    canonical: "/menu",
+  },
 };
 
 export default async function MenuPage() {

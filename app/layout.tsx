@@ -4,39 +4,46 @@ import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { FirebaseAnalytics } from "@/components/firebase-analytics";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { RestaurantJsonLd } from "@/components/seo/restaurant-json-ld";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gibranandco.example.com"),
+  metadataBase: new URL("https://gibranandco.ae"),
   title: {
-    default: "GIBRAN & CO. — Modern Lebanese Deli & Culinary Journey",
-    template: "%s · GIBRAN & CO.",
+    default: "Gibran & Co. — Modern Lebanese Deli | Lulu Island, Abu Dhabi",
+    template: "%s | Gibran & Co. Abu Dhabi",
   },
   description:
-    "Gibran & Co. is a modern Lebanese deli built around the pleasure of feeding people well. For the other half of your hunger.",
+    "Gibran & Co. is a modern Lebanese deli and all-day dining destination on Lulu Island, Abu Dhabi. Warm bread, strong coffee, authentic mezza, and grills.",
   keywords: [
-    "Lebanese deli",
-    "Lebanese restaurant",
-    "fine dining",
-    "Levantine cuisine",
-    "Lulu Island",
-    "Abu Dhabi",
+    "Gibran & Co.",
+    "Lebanese restaurant Abu Dhabi",
+    "Modern Lebanese deli",
+    "Lulu Island restaurant",
+    "Lulu Island Abu Dhabi dining",
+    "Lebanese breakfast Abu Dhabi",
+    "mezza and grills Abu Dhabi",
     "warm bread",
     "strong coffee",
-    "mezza",
   ],
   authors: [{ name: "Gibran & Co." }],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
-    title: "GIBRAN & CO. — For the other half of your hunger.",
+    url: "https://gibranandco.ae",
+    siteName: "Gibran & Co.",
+    title: "Gibran & Co. — Modern Lebanese Deli | Lulu Island, Abu Dhabi",
     description:
-      "A modern Lebanese deli built around the pleasure of feeding people well. An open kitchen, a generous table, and the instinct to pull up another chair.",
+      "Gibran is the inspiration. You are the '& Co.' An open kitchen, a generous table, and modern Lebanese dining on Lulu Island, Abu Dhabi.",
     images: ["/images/hero.png"],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "GIBRAN & CO. — For the other half of your hunger.",
-    description: "A modern Lebanese deli built around the pleasure of feeding people well.",
+    title: "Gibran & Co. — Modern Lebanese Deli | Lulu Island, Abu Dhabi",
+    description:
+      "Modern Lebanese deli & all-day dining on Lulu Island, Abu Dhabi. Warm bread, strong coffee, mezza, and grills.",
     images: ["/images/hero.png"],
   },
   icons: { icon: "/images/logo.png" },
@@ -65,6 +72,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans">
         <SmoothScrollProvider>
+          <RestaurantJsonLd />
           <a
             href="#hero"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-oliveDark focus:px-5 focus:py-3 focus:text-xs focus:uppercase focus:tracking-[0.16em] focus:text-white"

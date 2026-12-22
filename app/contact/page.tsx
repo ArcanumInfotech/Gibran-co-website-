@@ -4,15 +4,17 @@ import { Footer } from "@/components/footer";
 import { ContactView } from "@/components/contact/contact-view";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Concierge | Gibran & Co.",
+  title: "Contact & Reservations Concierge — Lulu Island, Abu Dhabi",
   description:
-    "Connect with Gibran & Co. concierge for table reservations, private culinary salon inquiries, and hospitality at Lulu Island, Abu Dhabi.",
+    "Contact Gibran & Co. in Lulu Island, Abu Dhabi via WhatsApp or telephone (+971 56 876 3616) for table reservations, private dining, and inquiries.",
+  alternates: {
+    canonical: "/contact",
+  },
   keywords: [
     "Contact Gibran & Co.",
-    "Table Reservations Concierge",
-    "Lulu Island Abu Dhabi Fine Dining Hotline",
-    "Private Dining Inquiries",
-    "Gibran Hospitality",
+    "Lulu Island Abu Dhabi restaurant phone",
+    "WhatsApp reservations Abu Dhabi",
+    "Private dining Abu Dhabi",
   ],
 };
 

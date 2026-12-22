@@ -4,16 +4,17 @@ import { Footer } from "@/components/footer";
 import { GalleryView } from "@/components/gallery/gallery-view";
 
 export const metadata: Metadata = {
-  title: "Editorial Gallery & Visual Archive | Gibran & Co.",
+  title: "Food & Dining Gallery — Lulu Island, Abu Dhabi",
   description:
-    "Explore the sensory archive of Gibran & Co. — from sunlit limestone colonnades and ancient olive courtyards to Levantine culinary artistry and sand-brewed roastery rituals.",
+    "Explore the dishes, grills, mezza, wraps, desserts, and dining atmosphere at Gibran & Co., Lulu Island, Abu Dhabi.",
+  alternates: {
+    canonical: "/gallery",
+  },
   keywords: [
-    "Gibran & Co. Gallery",
-    "Lulu Island Abu Dhabi Fine Dining",
-    "Levantine Gastronomy Archive",
-    "Courtyard Dining Abu Dhabi",
-    "Artisanal Roastery",
-    "Olive Grove Architecture",
+    "Gibran & Co. gallery",
+    "Lebanese food photos Abu Dhabi",
+    "Lulu Island dining",
+    "mezza and grills Abu Dhabi",
   ],
 };
 

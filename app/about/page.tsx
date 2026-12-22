@@ -4,15 +4,17 @@ import { Footer } from "@/components/footer";
 import { AboutView } from "@/components/about/about-view";
 
 export const metadata: Metadata = {
-  title: "About Us & Levantine Heritage | Gibran & Co.",
+  title: "About Us — Modern Lebanese Deli in Lulu Island, Abu Dhabi",
   description:
-    "Discover the story of Gibran & Co. — where ancient olive grove traditions, Levantine culinary artistry, and warm Mediterranean hospitality come together.",
+    "Discover Gibran & Co. on Lulu Island, Abu Dhabi — our philosophy, vision, core values, and modern Lebanese hospitality.",
+  alternates: {
+    canonical: "/about",
+  },
   keywords: [
     "About Gibran & Co.",
-    "Levantine Restaurant Heritage",
-    "Lulu Island Abu Dhabi Fine Dining",
-    "Ancient Olive Tree Tradition",
-    "Gibran Hospitality",
+    "Lebanese restaurant Lulu Island",
+    "Abu Dhabi Lebanese dining",
+    "Platinum Hospitality Management",
   ],
 };
 
