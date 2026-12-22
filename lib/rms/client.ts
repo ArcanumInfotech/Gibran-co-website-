@@ -35,7 +35,7 @@ export async function getRestaurantMenu(): Promise<RMSMenuData> {
   if (cached) return cached;
 
   return {
-    brand: { id: 64, code: "TFC001", name: "Taste Fried Chicken", currency: "AED", logo: null },
+    brand: { id: 1, code: "GBC", name: "Gibran & Co.", currency: "AED", logo: null },
     outlet: { id: null, code: null, name: null, address: null, phone: null },
     categories: [],
     groups: [],
