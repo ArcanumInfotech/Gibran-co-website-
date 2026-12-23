@@ -1,20 +1,5 @@
 import type { MenuCategoryData, MenuGroup, MenuItem, MenuSubgroup } from "./types";
 
-export const DEFAULT_MENU_GROUPS: MenuGroup[] = [
-  { id: "86", code: "GRP00", name: "Food", order: 1, description: "Crispy fried chicken, signature burgers, and golden fries" },
-  { id: "87", code: "GRP01", name: "Beverages", order: 2, description: "Refreshing cold drinks and artisan coffees" },
-  { id: "88", code: "GRP02", name: "Desserts", order: 3, description: "Rich dark chocolate brownies and sweets" },
-  { id: "89", code: "GRP03", name: "Combos", order: 4, description: "Value combos and meal deals" },
-];
-
-export const DEFAULT_MENU_SUBGROUPS: MenuSubgroup[] = [
-  { id: "93", groupId: "86", name: "Burgers", code: "SG00", order: 1, description: "Zinger, classic and specialty burgers crafted fresh." },
-  { id: "94", groupId: "86", name: "Fried Chicken", code: "SG01", order: 2, description: "Heritage spiced fried chicken and chicken tikka." },
-  { id: "99", groupId: "86", name: "Fries", code: "SG02", order: 3, description: "Triple-cooked seasoned golden fries and sides." },
-  { id: "97", groupId: "87", name: "Cold Drinks", code: "SG04", order: 1, description: "Refreshing cold drinks and iced coffees." },
-  { id: "102", groupId: "88", name: "Chocolate", code: "SGCHO", order: 1, description: "Decadent dark chocolate brownies." },
-];
-
 function getCategoryIcon(name: string): MenuCategoryData["icon"] {
   const lower = name.toLowerCase();
   if (lower.includes("burger") || lower.includes("chicken") || lower.includes("food")) return "mains";
