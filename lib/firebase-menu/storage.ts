@@ -16,7 +16,7 @@ export function getLocalStoredState(): MenuDataState | null {
   if (typeof window === "undefined") return null;
   try {
     // Purge legacy caches that held dummy dishes
-    ["tfc_menu_live_v3", "tfc_menu_live_v2", "gibran_menu_live_v1", "rms_menu_live_v6"].forEach((k) => {
+    ["tfc_menu_live_v3", "tfc_menu_live_v2", "gibran_menu_live_v1", "rms_menu_live_v6", "rms_menu_live_v7"].forEach((k) => {
       try {
         localStorage.removeItem(k);
       } catch {}

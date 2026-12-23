@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FULL_MENU_CATEGORIES, type MenuItem, type MenuCategoryData } from "@/lib/full-menu-data";
+import { type MenuItem, type MenuCategoryData } from "@/lib/full-menu-data";
 import { useSmoothScroll } from "@/components/smooth-scroll-provider";
 import { SearchDishRow } from "./search-dish-row";
 
@@ -10,7 +10,7 @@ export function SearchModal({
   isOpen,
   onClose,
   onSelectDish,
-  categories = FULL_MENU_CATEGORIES,
+  categories = [],
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -61,7 +61,7 @@ export function SearchModal({
 
   if (!isOpen) return null;
 
-  const allItems: MenuItem[] = (categories || FULL_MENU_CATEGORIES).flatMap((c) => c.items);
+  const allItems: MenuItem[] = (categories || []).flatMap((c) => c.items);
   // remove duplicates by id
   const uniqueItems = Array.from(new Map(allItems.map((item) => [item.id, item])).values());
 

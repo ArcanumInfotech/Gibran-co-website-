@@ -1,8 +1,6 @@
-import { getDoc, onSnapshot } from "firebase/firestore";
-import { db } from "@/lib/firebase";
 import { type MenuItem } from "@/lib/full-menu-data";
-import { type MenuDataState, MENU_DOC_REF, INITIAL_DEFAULT_STATE } from "./constants";
-import { getLocalStoredState, saveLocalStoredState, normalizeFirestoreData } from "./storage";
+import { type MenuDataState, INITIAL_DEFAULT_STATE } from "./constants";
+import { getLocalStoredState, saveLocalStoredState } from "./storage";
 
 /**
  * Checks live connection to Firestore and returns connectivity diagnostic.
@@ -12,25 +10,18 @@ export async function checkFirestoreConnection(): Promise<{
   projectId: string;
   error?: string;
 }> {
-  const projectId = db.app.options.projectId || "unknown";
-  try {
-    await getDoc(MENU_DOC_REF());
-    return { connected: true, projectId };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return { connected: false, projectId, error: msg };
-  }
+  return { connected: false, projectId: "rms-only" };
 }
 
 /**
- * Loads menu data directly from RMS or Firebase Firestore, falling back to local cache or defaults.
+ * Loads menu data directly from RMS API, falling back to local cache or empty state.
  */
 export async function getMenuFromFirebase(): Promise<MenuDataState> {
   const local = getLocalStoredState();
 
   try {
     if (typeof window !== "undefined") {
-      const res = await fetch("/api/menu");
+      const res = await fetch("/api/menu", { cache: "no-store" });
       const json = await res.json();
       if (json.success && json.data && Array.isArray(json.data.items) && json.data.items.length > 0) {
         saveLocalStoredState(json.data);
@@ -45,18 +36,7 @@ export async function getMenuFromFirebase(): Promise<MenuDataState> {
       }
     }
   } catch (err) {
-    console.warn("RMS menu fetch notice, checking local/Firestore:", err);
-  }
-
-  try {
-    const snap = await getDoc(MENU_DOC_REF());
-    if (snap.exists()) {
-      const state = normalizeFirestoreData(snap.data());
-      saveLocalStoredState(state);
-      return state;
-    }
-  } catch (err) {
-    console.warn("Firestore menu fetch fallback:", err);
+    console.warn("RMS menu fetch notice:", err);
   }
 
   return local || INITIAL_DEFAULT_STATE;
@@ -133,36 +113,6 @@ export function subscribeToFirebaseMenu(
     document.addEventListener("visibilitychange", handleVisibility);
   }
 
-  let unsubscribeFirestore: (() => void) | null = null;
-  try {
-    unsubscribeFirestore = onSnapshot(
-      MENU_DOC_REF(),
-      (snap) => {
-        if (snap.exists()) {
-          const docData = snap.data();
-          if (docData?.syncedFromRMS) {
-            const state = normalizeFirestoreData(docData);
-            if (state.items && state.items.length > 0) {
-              const fingerprint = state.items
-                .map((i) => `${i.id}_${i.price}_${i.isAvailable}`)
-                .join("|");
-              if (fingerprint !== lastItemFingerprint) {
-                lastItemFingerprint = fingerprint;
-                saveLocalStoredState(state);
-                onUpdate(state);
-              }
-            }
-          }
-        }
-      },
-      (err) => {
-        console.warn("Firestore snapshot listener notice:", err.message);
-      }
-    );
-  } catch (err) {
-    console.warn("Could not bind Firestore listener:", err);
-  }
-
   const handleLocalUpdate = (e: Event) => {
     const customEvent = e as CustomEvent<MenuDataState>;
     if (customEvent.detail?.groups) {
@@ -182,6 +132,5 @@ export function subscribeToFirebaseMenu(
       document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("gibran-menu-updated", handleLocalUpdate);
     }
-    if (unsubscribeFirestore) unsubscribeFirestore();
   };
 }

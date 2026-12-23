@@ -29,7 +29,7 @@ export interface MenuDataState {
 }
 
 export const MENU_DOC_REF = () => doc(db, "restaurant", "menu");
-export const LOCAL_STORAGE_KEY = "rms_menu_live_v7";
+export const LOCAL_STORAGE_KEY = "rms_menu_live_v8";
 
 export const LEGACY_DUMMY_NAMES = new Set([
   "pizza",

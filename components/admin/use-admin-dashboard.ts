@@ -1,12 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import {
-  MenuItem,
-  DEFAULT_MENU_GROUPS,
-  DEFAULT_MENU_SUBGROUPS,
-  buildCategoriesFromGroups,
-} from "@/lib/full-menu-data";
+import { MenuItem } from "@/lib/full-menu-data";
 import {
   getMenuFromFirebase,
   subscribeToFirebaseMenu,
@@ -19,10 +14,10 @@ import { filterAdminDishes } from "./admin-dish-filters-helper";
 
 export function useAdminDashboard() {
   const [menuState, setMenuState] = useState<MenuDataState>({
-    groups: DEFAULT_MENU_GROUPS,
-    subgroups: DEFAULT_MENU_SUBGROUPS,
+    groups: [],
+    subgroups: [],
     items: [],
-    categories: buildCategoriesFromGroups(DEFAULT_MENU_GROUPS, DEFAULT_MENU_SUBGROUPS, []),
+    categories: [],
   });
 
   const [currentTab, setCurrentTab] = useState<"dishes" | "structure">("dishes");

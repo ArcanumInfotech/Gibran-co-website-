@@ -32,35 +32,6 @@ export function DishModalDetails({
         </span>
       </div>
 
-      {/* Dietary Badges */}
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {dish.rawDietary?.isSpicy && (
-          <span className="rounded-full bg-red-50 border border-red-200 px-2.5 py-1 text-[10px] font-semibold text-red-700 flex items-center gap-1">
-            <span>🌶️</span> Spicy
-          </span>
-        )}
-        {dish.rawDietary?.isVeg && (
-          <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 flex items-center gap-1">
-            <span>🌱</span> Vegetarian
-          </span>
-        )}
-        {dish.rawDietary?.isHalal && (
-          <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-1 text-[10px] font-semibold text-amber-800">
-            Halal
-          </span>
-        )}
-        {dish.dietary
-          ?.filter((tag) => tag !== "All" && tag !== "Spicy" && tag !== "Vegetarian" && tag !== "Halal")
-          .map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full bg-[#FAF7F0] border border-[#ECE5D6] px-2.5 py-1 text-[10px] font-medium text-[#586255]"
-            >
-              {tag}
-            </span>
-          ))}
-      </div>
-
       <p className="mt-3 text-sm leading-relaxed text-[#6E7569]">{dish.description}</p>
 
       {/* Ingredients */}

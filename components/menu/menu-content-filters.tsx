@@ -4,15 +4,6 @@ import { motion } from "framer-motion";
 import type { DietaryTag, MenuGroup, MenuSubgroup } from "@/lib/full-menu-data";
 import type { MenuDataState } from "@/lib/firebase-menu";
 
-const DIETARY_FILTERS: DietaryTag[] = [
-  "All",
-  "Vegetarian",
-  "Non-Vegetarian",
-  "Halal",
-  "Spicy",
-  "Chef's Selection",
-];
-
 export function MenuContentFilters({
   menuState,
   activeGroup,
@@ -95,52 +86,29 @@ export function MenuContentFilters({
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.85, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="flex flex-wrap items-center justify-between gap-4 pt-1"
-      >
-        <div className="flex flex-wrap items-center gap-2">
-          {DIETARY_FILTERS.map((tag) => {
-            const isActive = activeDietary === tag;
-            return (
+      {activeSubgroups.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-wrap items-center justify-end gap-4 pt-1"
+        >
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            {activeSubgroups.map((sub) => (
               <button
-                key={tag}
+                key={sub.id}
                 type="button"
-                onClick={() => onChangeDietary(tag)}
-                className={`relative rounded-full px-4 py-1.5 text-xs transition-colors duration-200 ${
-                  isActive ? "font-semibold text-white" : "bg-[#EBE5D8] font-medium text-[#3A4337] hover:bg-[#E2DBCC]"
+                onClick={() => onChangeSubgroup(sub.id)}
+                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                  activeSubgroupId === sub.id ? "bg-[#1C241B] text-white" : "bg-white border border-[#D5C9B3] text-[#5A6355] hover:border-[#1C241B]"
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="active-dietary-pill"
-                    className="absolute inset-0 rounded-full bg-[#6d7835] shadow-xs"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                )}
-                <span className="relative z-10">{tag}</span>
+                {sub.name}
               </button>
-            );
-          })}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          {activeSubgroups.map((sub) => (
-            <button
-              key={sub.id}
-              type="button"
-              onClick={() => onChangeSubgroup(sub.id)}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                activeSubgroupId === sub.id ? "bg-[#1C241B] text-white" : "bg-white border border-[#D5C9B3] text-[#5A6355] hover:border-[#1C241B]"
-              }`}
-            >
-              {sub.name}
-            </button>
-          ))}
-        </div>
-      </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      )}
     </>
   );
 }

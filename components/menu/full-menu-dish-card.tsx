@@ -75,24 +75,6 @@ export function FullMenuDishCard({
         </p>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-1">
-        {dish.rawDietary?.isSpicy && (
-          <span className="rounded-full bg-red-50 border border-red-200 px-2 py-0.5 text-[9px] font-semibold text-red-700 flex items-center gap-0.5">
-            <span>🌶️</span> Spicy
-          </span>
-        )}
-        {dish.rawDietary?.isVeg && (
-          <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[9px] font-semibold text-emerald-700 flex items-center gap-0.5">
-            <span>🌱</span> Veg
-          </span>
-        )}
-        {dish.rawDietary?.isHalal && (
-          <span className="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[9px] font-semibold text-amber-800">
-            Halal
-          </span>
-        )}
-      </div>
-
       <div className="mt-3 flex items-center justify-between border-t border-[#F2ECE0] pt-3">
         <span className="font-sans text-base font-bold tabular-nums text-[#1C241B]">
           {dish.currency || defaultCurrency || "AED"} {Number(dish.price).toFixed(2)}

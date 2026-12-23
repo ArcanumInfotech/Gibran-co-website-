@@ -2,15 +2,6 @@
 
 import type { DietaryTag, MenuSubgroup } from "@/lib/full-menu-data";
 
-const DIETARY_FILTERS: DietaryTag[] = [
-  "All",
-  "Vegetarian",
-  "Non-Vegetarian",
-  "Halal",
-  "Spicy",
-  "Chef's Selection",
-];
-
 export function FullMenuDietaryBar({
   activeDietary,
   activeSubgroupId,
@@ -24,25 +15,10 @@ export function FullMenuDietaryBar({
   onChangeDietary: (tag: DietaryTag) => void;
   onChangeSubgroup: (subgroupId: string) => void;
 }) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        {DIETARY_FILTERS.map((tag) => (
-          <button
-            key={tag}
-            type="button"
-            onClick={() => onChangeDietary(tag)}
-            className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
-              activeDietary === tag
-                ? "bg-[#6d7835] text-white"
-                : "bg-[#EBE5D8] text-[#3A4337] hover:bg-[#E2DBCC]"
-            }`}
-          >
-            {tag}
-          </button>
-        ))}
-      </div>
+  if (activeSubgroups.length === 0) return null;
 
+  return (
+    <div className="flex flex-wrap items-center justify-end gap-4">
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         {activeSubgroups.map((sub) => (
           <button
