@@ -16,7 +16,7 @@ export async function getRestaurantMenu(): Promise<RMSMenuData> {
     const res = await fetch(API_URL, {
       headers: { "x-api-key": apiKey, Accept: "application/json" },
       cache: "no-store",
-      signal: AbortSignal.timeout(2000),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (res.ok) {

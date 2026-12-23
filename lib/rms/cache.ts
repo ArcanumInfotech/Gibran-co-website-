@@ -2,9 +2,9 @@ import fs from "fs";
 import path from "path";
 import type { RMSMenuData } from "./types";
 
-const DEFAULT_API_URL = "https://arclocpc.tail9812b0.ts.net/api/v1/external";
+const DEFAULT_API_URL = "https://rms.platinumclub.ae/api/v1/external";
 const DEFAULT_API_KEY =
-  "rms_ext_eyJjb21wYW55SWQiOjY0LCJkaXZpc2lvbklkIjpudWxsLCJjb21wYW55Q29kZSI6IlRGQzAwMSIsIm5hbWUiOiJPZmZpY2lhbCBXZWJzaXRlIiwic2NvcGUiOiJjYXRhbG9nOnJlYWQiLCJjcmVhdGVkQXQiOjE3OTU0MjU5ODE4NzJ9.NTiogfhQa4TY4hLStwgyfyoe51v8xMTbCi72IF_y65o";
+  "rms_ext_eyJjb21wYW55SWQiOjEwMywiZGl2aXNpb25JZCI6bnVsbCwiY29tcGFueUNvZGUiOiJHQkMiLCJuYW1lIjoiT2ZmaWNpYWwgV2Vic2l0ZSIsInNjb3BlIjoiY2F0YWxvZzpyZWFkIiwiY3JlYXRlZEF0IjoxNzk3OTMyNTMxNDY4fQ.B9t8uUVhdVFS0XEQK_SUUJpREoG58id03YmIdIVzID0";
 
 export function getRMSConfig() {
   const rawUrl =
