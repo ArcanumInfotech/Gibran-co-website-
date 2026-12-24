@@ -154,12 +154,14 @@ export function MenuContent({
       <AnimatePresence>
         {state.toastMessage && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#1C241B] text-white px-5 py-2.5 text-xs font-medium shadow-2xl border border-white/15 backdrop-blur-md"
+            exit={{ opacity: 0, y: -12 }}
+            className="fixed top-24 sm:top-28 inset-x-4 z-50 flex justify-center pointer-events-none"
           >
-            {state.toastMessage}
+            <div className="max-w-sm rounded-full bg-[#1C241B]/95 text-white px-5 py-2.5 text-center text-xs font-medium shadow-2xl border border-white/15 backdrop-blur-md">
+              {state.toastMessage}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

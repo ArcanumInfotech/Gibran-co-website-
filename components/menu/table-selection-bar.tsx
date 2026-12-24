@@ -47,7 +47,7 @@ export function TableSelectionBar({ onReserveClick }: TableSelectionBarProps) {
   };
 
   return (
-    <div className="fixed bottom-4 sm:bottom-6 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-40 max-w-xl w-[calc(100%-1.5rem)] sm:w-auto">
+    <div className="fixed bottom-20 sm:bottom-6 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-40 max-w-xl w-[calc(100%-1.5rem)] sm:w-auto">
       <AnimatePresence>
         {isExpanded && (
           <motion.div
@@ -157,21 +157,21 @@ export function TableSelectionBar({ onReserveClick }: TableSelectionBarProps) {
         <button
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
-          className="flex items-center gap-2.5 sm:gap-3 text-left group"
+          className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 text-left group"
         >
-          <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#6d7835] text-white font-bold text-xs sm:text-sm shadow-md transition-transform group-hover:scale-105">
+          <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#6d7835] text-white font-bold text-xs sm:text-sm shadow-md transition-transform group-hover:scale-105">
             {totalCount}
           </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#C5A880]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#C5A880]">
                 Table Selection
               </span>
               <span className="text-[10px] text-white/60">
                 {isExpanded ? "▲ Hide" : "▼ Review"}
               </span>
             </div>
-            <p className="font-sans text-xs sm:text-sm font-semibold text-white">
+            <p className="font-sans text-xs sm:text-sm font-semibold text-white truncate tabular-nums">
               {items.length} {items.length === 1 ? "dish" : "dishes"} • AED {totalPrice}
             </p>
           </div>
@@ -180,7 +180,7 @@ export function TableSelectionBar({ onReserveClick }: TableSelectionBarProps) {
         <button
           type="button"
           onClick={handleProceed}
-          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#6d7835] px-4 sm:px-5 py-2 sm:py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-md hover:bg-[#5b642c] active:scale-95 transition-all shrink-0"
+          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#6d7835] px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white shadow-md hover:bg-[#5b642c] active:scale-95 transition-all shrink-0 whitespace-nowrap"
         >
           <span>Reserve Table</span>
           <span className="text-sm font-bold transition-transform group-hover:translate-x-1">→</span>
