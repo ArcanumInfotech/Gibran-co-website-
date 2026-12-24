@@ -102,7 +102,13 @@ export function MenuContent({
               }}
               onChangeSubgroup={state.setActiveSubgroupId}
               onChangeDietary={state.setActiveDietary}
-              mobileSidebar={<MenuContentSidebar className="lg:hidden w-full z-20" {...sidebarProps} />}
+              mobileSidebar={
+                <MenuContentSidebar
+                  isMobileFullWidth
+                  className="lg:hidden sticky top-20 sm:top-24 -mx-4 sm:-mx-6 w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] z-30"
+                  {...sidebarProps}
+                />
+              }
             />
 
             <AnimatePresence mode="wait">

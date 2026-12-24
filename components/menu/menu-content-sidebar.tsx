@@ -19,6 +19,7 @@ export function MenuContentSidebar({
   onSelectSubgroup,
   onToggleGroupOpen,
   className = "w-full shrink-0 lg:w-[280px] xl:w-[300px] lg:sticky lg:top-24 lg:self-start z-20",
+  isMobileFullWidth = false,
 }: {
   menuState: MenuDataState;
   activeGroup: MenuGroup;
@@ -32,6 +33,7 @@ export function MenuContentSidebar({
   onSelectSubgroup: (groupId: string, subgroupId: string) => void;
   onToggleGroupOpen: (groupId: string) => void;
   className?: string;
+  isMobileFullWidth?: boolean;
 }) {
   return (
     <aside className={className}>
@@ -40,7 +42,11 @@ export function MenuContentSidebar({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="relative rounded-[1.75rem] border border-[#ECE5D6] bg-[#F4EFE6] p-4 sm:p-5 lg:p-6 shadow-xs lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain"
+        className={`relative border border-[#ECE5D6] bg-[#F4EFE6] shadow-xs lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain ${
+          isMobileFullWidth
+            ? "rounded-none border-x-0 px-4 py-3 sm:px-6 shadow-sm"
+            : "rounded-[1.75rem] p-4 sm:p-5 lg:p-6"
+        }`}
         style={{ scrollbarWidth: "thin", scrollbarColor: "#D5C9B3 transparent" }}
       >
         <MenuSidebarMobileHeader
@@ -63,7 +69,7 @@ export function MenuContentSidebar({
           </p>
         </div>
 
-        <div className={`${isMobileSidebarExpanded ? "block" : "hidden"} lg:block mt-3 lg:mt-6 pt-3 lg:pt-0 border-t border-[#ECE5D6] lg:border-t-0`}>
+        <div className={`${isMobileSidebarExpanded ? "block" : "hidden"} lg:block mt-3 lg:mt-6 pt-3 lg:pt-0 border-t border-[#ECE5D6] lg:border-t-0 max-h-[60vh] overflow-y-auto overscroll-contain lg:max-h-none lg:overflow-visible`}>
           <div className="mb-3 flex items-center justify-between lg:hidden">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#7A8374]">
               Tap a section to view:
