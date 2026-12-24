@@ -18,6 +18,7 @@ export function MenuContentSidebar({
   onSelectGroup,
   onSelectSubgroup,
   onToggleGroupOpen,
+  className = "w-full shrink-0 lg:w-[280px] xl:w-[300px] lg:sticky lg:top-24 lg:self-start z-20",
 }: {
   menuState: MenuDataState;
   activeGroup: MenuGroup;
@@ -30,9 +31,10 @@ export function MenuContentSidebar({
   onSelectGroup: (groupId: string) => void;
   onSelectSubgroup: (groupId: string, subgroupId: string) => void;
   onToggleGroupOpen: (groupId: string) => void;
+  className?: string;
 }) {
   return (
-    <aside className="w-full shrink-0 lg:w-[280px] xl:w-[300px] lg:sticky lg:top-24 lg:self-start z-20">
+    <aside className={className}>
       <motion.div
         data-lenis-prevent="true"
         initial={{ opacity: 0, y: 12 }}

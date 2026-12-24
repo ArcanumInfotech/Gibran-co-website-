@@ -31,6 +31,23 @@ export function MenuContent({
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isPlayingBannerVideo, setIsPlayingBannerVideo] = useState(false);
 
+  const sidebarProps = {
+    menuState: state.menuState,
+    activeGroup: state.activeGroup,
+    activeGroupId: state.activeGroupId,
+    activeSubgroup: state.activeSubgroup,
+    activeSubgroupId: state.activeSubgroupId,
+    openGroupIds: state.openGroupIds,
+    isMobileSidebarExpanded: state.isMobileSidebarExpanded,
+    setIsMobileSidebarExpanded: state.setIsMobileSidebarExpanded,
+    onSelectGroup: (groupId: string) => {
+      state.setActiveGroupId(groupId);
+      state.setActiveSubgroupId("all");
+    },
+    onSelectSubgroup: state.handleSelectSubgroup,
+    onToggleGroupOpen: state.toggleGroupOpen,
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -56,20 +73,8 @@ export function MenuContent({
 
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-8 xl:gap-10">
           <MenuContentSidebar
-            menuState={state.menuState}
-            activeGroup={state.activeGroup}
-            activeGroupId={state.activeGroupId}
-            activeSubgroup={state.activeSubgroup}
-            activeSubgroupId={state.activeSubgroupId}
-            openGroupIds={state.openGroupIds}
-            isMobileSidebarExpanded={state.isMobileSidebarExpanded}
-            setIsMobileSidebarExpanded={state.setIsMobileSidebarExpanded}
-            onSelectGroup={(groupId) => {
-              state.setActiveGroupId(groupId);
-              state.setActiveSubgroupId("all");
-            }}
-            onSelectSubgroup={state.handleSelectSubgroup}
-            onToggleGroupOpen={state.toggleGroupOpen}
+            className="hidden lg:block w-full shrink-0 lg:w-[280px] xl:w-[300px] lg:sticky lg:top-24 lg:self-start z-20"
+            {...sidebarProps}
           />
 
           <motion.div
@@ -97,6 +102,7 @@ export function MenuContent({
               }}
               onChangeSubgroup={state.setActiveSubgroupId}
               onChangeDietary={state.setActiveDietary}
+              mobileSidebar={<MenuContentSidebar className="lg:hidden w-full z-20" {...sidebarProps} />}
             />
 
             <AnimatePresence mode="wait">

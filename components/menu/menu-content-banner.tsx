@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import type { DietaryTag, MenuGroup, MenuSubgroup } from "@/lib/full-menu-data";
@@ -21,6 +22,7 @@ export function MenuContentBannerAndFilters({
   onChangeGroup,
   onChangeSubgroup,
   onChangeDietary,
+  mobileSidebar,
 }: {
   menuState: MenuDataState;
   activeGroup: MenuGroup;
@@ -36,6 +38,7 @@ export function MenuContentBannerAndFilters({
   onChangeGroup: (groupId: string) => void;
   onChangeSubgroup: (subgroupId: string) => void;
   onChangeDietary: (tag: DietaryTag) => void;
+  mobileSidebar?: ReactNode;
 }) {
   return (
     <>
@@ -107,6 +110,8 @@ export function MenuContentBannerAndFilters({
           </motion.div>
         </AnimatePresence>
       </div>
+
+      {mobileSidebar}
 
       <MenuContentFilters
         menuState={menuState}

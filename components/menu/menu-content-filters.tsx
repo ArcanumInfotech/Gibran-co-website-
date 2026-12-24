@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import type { DietaryTag, MenuGroup, MenuSubgroup } from "@/lib/full-menu-data";
 import type { MenuDataState } from "@/lib/firebase-menu";
+import { MenuSectionSelect } from "./menu-section-select";
 
 export function MenuContentFilters({
   menuState,
@@ -27,9 +28,24 @@ export function MenuContentFilters({
   onChangeSubgroup: (subgroupId: string) => void;
   onChangeDietary: (tag: DietaryTag) => void;
 }) {
+  const hasDistinctSubgroups =
+    activeSubgroups.length > 1 ||
+    (activeSubgroups.length === 1 &&
+      activeSubgroups[0].name.toLowerCase() !== activeGroup.name.toLowerCase());
+
   return (
     <>
-      <div className="rounded-2xl border border-[#ECE5D6] bg-white p-4 shadow-xs space-y-3">
+      <div className="flex items-center justify-between px-1 lg:hidden">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[#9A7B4F]">
+          {activeGroup.name}
+        </span>
+        <span className="text-xs text-[#7A8374]">
+          Showing <strong className="text-[#1C241B]">{displayedCount}</strong>{" "}
+          {displayedCount === 1 ? "dish" : "dishes"}
+        </span>
+      </div>
+
+      <div className="hidden lg:block rounded-2xl border border-[#ECE5D6] bg-white p-4 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#9A7B4F]">
             Select Menu Section:
@@ -40,53 +56,41 @@ export function MenuContentFilters({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4A5446] mb-1">
-              1. Menu Group:
-            </label>
-            <div className="relative">
-              <select
-                value={activeGroupId}
-                onChange={(e) => onChangeGroup(e.target.value)}
-                className="w-full appearance-none rounded-xl border border-[#D5C9B3] bg-[#FAF7F0] px-3.5 py-2 text-xs font-semibold text-[#1C241B] focus:border-[#6d7835] focus:bg-white focus:outline-none pr-8 cursor-pointer shadow-xs transition-colors"
-              >
-                {menuState.groups.map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.name} ({menuState.items.filter((i) => i.groupId === g.id).length} dishes)
-                  </option>
-                ))}
-              </select>
-              <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-[#7A8374]">▼</div>
-            </div>
-          </div>
+        <div className={`grid grid-cols-1 ${hasDistinctSubgroups ? "sm:grid-cols-2" : ""} gap-3`}>
+          <MenuSectionSelect
+            label="1. Menu Group:"
+            value={activeGroupId}
+            options={menuState.groups.map((g) => ({
+              id: g.id,
+              label: g.name,
+              count: menuState.items.filter((i) => i.groupId === g.id).length,
+            }))}
+            onChange={onChangeGroup}
+          />
 
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4A5446] mb-1">
-              2. Subgroup:
-            </label>
-            <div className="relative">
-              <select
-                value={activeSubgroupId}
-                onChange={(e) => onChangeSubgroup(e.target.value)}
-                className="w-full appearance-none rounded-xl border border-[#D5C9B3] bg-[#FAF7F0] px-3.5 py-2 text-xs font-semibold text-[#1C241B] focus:border-[#6d7835] focus:bg-white focus:outline-none pr-8 cursor-pointer shadow-xs transition-colors"
-              >
-                <option value="all">
-                  All Sections in {activeGroup.name} ({menuState.items.filter((i) => i.groupId === activeGroupId).length} dishes)
-                </option>
-                {activeSubgroups.map((sub) => (
-                  <option key={sub.id} value={sub.id}>
-                    {sub.name} ({menuState.items.filter((i) => i.subgroupId === sub.id).length} dishes)
-                  </option>
-                ))}
-              </select>
-              <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-[#7A8374]">▼</div>
-            </div>
-          </div>
+          {hasDistinctSubgroups && (
+            <MenuSectionSelect
+              label="2. Subgroup:"
+              value={activeSubgroupId}
+              options={[
+                {
+                  id: "all",
+                  label: `All Sections in ${activeGroup.name}`,
+                  count: menuState.items.filter((i) => i.groupId === activeGroupId).length,
+                },
+                ...activeSubgroups.map((sub) => ({
+                  id: sub.id,
+                  label: sub.name,
+                  count: menuState.items.filter((i) => i.subgroupId === sub.id).length,
+                })),
+              ]}
+              onChange={onChangeSubgroup}
+            />
+          )}
         </div>
       </div>
 
-      {activeSubgroups.length > 0 && (
+      {hasDistinctSubgroups && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

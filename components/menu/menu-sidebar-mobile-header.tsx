@@ -30,10 +30,14 @@ export function MenuSidebarMobileHeader({
           </span>
           <span className="font-serif text-sm font-semibold text-[#1C241B] truncate flex items-center gap-1.5">
             <span className="truncate">{activeGroup.name}</span>
-            <span className="text-[#9A7B4F] shrink-0">•</span>
-            <span className="font-sans text-xs font-normal text-[#5A6355] truncate">
-              {activeSubgroup ? activeSubgroup.name : "All Sections"}
-            </span>
+            {activeSubgroup && activeSubgroup.name.toLowerCase() !== activeGroup.name.toLowerCase() && (
+              <>
+                <span className="text-[#9A7B4F] shrink-0">•</span>
+                <span className="font-sans text-xs font-normal text-[#5A6355] truncate">
+                  {activeSubgroup.name}
+                </span>
+              </>
+            )}
           </span>
         </div>
       </button>
