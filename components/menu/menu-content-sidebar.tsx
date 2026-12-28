@@ -42,11 +42,10 @@ export function MenuContentSidebar({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative border border-[#ECE5D6] bg-[#F4EFE6] shadow-xs lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain ${
-          isMobileFullWidth
+        className={`relative border border-[#ECE5D6] bg-[#F4EFE6] shadow-xs lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain ${isMobileFullWidth
             ? "rounded-none border-x-0 px-4 py-3 sm:px-6 shadow-sm"
             : "rounded-[1.75rem] p-4 sm:p-5 lg:p-6"
-        }`}
+          }`}
         style={{ scrollbarWidth: "thin", scrollbarColor: "#D5C9B3 transparent" }}
       >
         <MenuSidebarMobileHeader
@@ -106,9 +105,8 @@ export function MenuContentSidebar({
                         onSelectGroup(group.id);
                         onToggleGroupOpen(group.id);
                       }}
-                      className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition-all ${
-                        isGroupActive ? "bg-[#1C241B] text-white shadow-sm" : "text-[#2C3529] hover:bg-white hover:text-[#1C241B]"
-                      }`}
+                      className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition-all ${isGroupActive ? "bg-[#1C241B] text-white shadow-sm" : "text-[#2C3529] hover:bg-white hover:text-[#1C241B]"
+                        }`}
                     >
                       <span className="flex items-center gap-2">
                         <span className="text-sm">{group.id === "food" ? "🍽️" : group.id === "beverages" ? "🍸" : "✨"}</span>
@@ -134,11 +132,10 @@ export function MenuContentSidebar({
                           <button
                             type="button"
                             onClick={() => onSelectSubgroup(group.id, "all")}
-                            className={`group flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] transition-colors ${
-                              isGroupActive && activeSubgroupId === "all"
+                            className={`group flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] transition-colors ${isGroupActive && activeSubgroupId === "all"
                                 ? "bg-[#6d7835] font-semibold text-white shadow-xs"
                                 : "text-[#5A6355] hover:bg-white/80 hover:text-[#1C241B]"
-                            }`}
+                              }`}
                           >
                             <span className="flex items-center gap-2">
                               <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
@@ -149,15 +146,16 @@ export function MenuContentSidebar({
 
                           {subsForThisGroup.map((sub) => {
                             const isSubActive = isGroupActive && activeSubgroupId === sub.id;
-                            const subCount = menuState.items.filter((i) => i.subgroupId === sub.id).length;
+                            const subCount = menuState.items.filter(
+                              (i) => i.groupId === group.id && i.subgroupId === sub.id
+                            ).length;
                             return (
                               <button
                                 key={sub.id}
                                 type="button"
                                 onClick={() => onSelectSubgroup(group.id, sub.id)}
-                                className={`group flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] transition-colors ${
-                                  isSubActive ? "bg-[#6d7835] font-semibold text-white shadow-xs" : "text-[#5A6355] hover:bg-white/80 hover:text-[#1C241B]"
-                                }`}
+                                className={`group flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] transition-colors ${isSubActive ? "bg-[#6d7835] font-semibold text-white shadow-xs" : "text-[#5A6355] hover:bg-white/80 hover:text-[#1C241B]"
+                                  }`}
                               >
                                 <span className="flex items-center gap-2 truncate">
                                   <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />

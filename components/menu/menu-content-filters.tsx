@@ -81,7 +81,9 @@ export function MenuContentFilters({
                 ...activeSubgroups.map((sub) => ({
                   id: sub.id,
                   label: sub.name,
-                  count: menuState.items.filter((i) => i.subgroupId === sub.id).length,
+                  count: menuState.items.filter(
+                    (i) => i.groupId === activeGroupId && i.subgroupId === sub.id
+                  ).length,
                 })),
               ]}
               onChange={onChangeSubgroup}
