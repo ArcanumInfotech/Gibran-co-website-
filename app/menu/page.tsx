@@ -2,11 +2,8 @@ import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MenuContent } from "@/components/menu/menu-content";
-import { getRestaurantMenuState } from "@/lib/rms-menu";
+import { MenuSkeleton } from "@/components/menu/menu-skeleton";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
-
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
 export const metadata = {
   title: "Lebanese Menu — Mezza, Grills & Coffee in Abu Dhabi",
@@ -17,14 +14,7 @@ export const metadata = {
   },
 };
 
-export default async function MenuPage() {
-  let initialMenuState = null;
-  try {
-    initialMenuState = await getRestaurantMenuState();
-  } catch (err) {
-    console.warn("SSR RMS menu load notice:", err);
-  }
-
+export default function MenuPage() {
   return (
     <>
       <Header />
@@ -35,8 +25,8 @@ export default async function MenuPage() {
         ]}
       />
       <main className="grain relative min-h-screen bg-[#FAF7F0] pt-6 pb-24">
-        <Suspense fallback={<div className="min-h-screen" />}>
-          <MenuContent initialMenuState={initialMenuState} />
+        <Suspense fallback={<MenuSkeleton />}>
+          <MenuContent />
         </Suspense>
       </main>
       <Footer />

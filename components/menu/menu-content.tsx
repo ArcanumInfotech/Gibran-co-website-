@@ -14,6 +14,7 @@ import { useMenuContentState } from "./use-menu-content";
 import { MenuContentSidebar } from "./menu-content-sidebar";
 import { MenuContentBannerAndFilters } from "./menu-content-banner";
 import { MenuContentDishCard } from "./menu-content-dish-card";
+import { MenuSkeleton } from "./menu-skeleton";
 
 const gridVariants = {
   hidden: { opacity: 0 },
@@ -30,6 +31,10 @@ export function MenuContent({
   const [isReservationOpen, setIsReservationOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isPlayingBannerVideo, setIsPlayingBannerVideo] = useState(false);
+
+  if (state.isLoading) {
+    return <MenuSkeleton />;
+  }
 
   const sidebarProps = {
     menuState: state.menuState,

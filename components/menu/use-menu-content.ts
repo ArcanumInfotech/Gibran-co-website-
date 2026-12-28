@@ -60,6 +60,9 @@ export function useMenuContentState(initialMenuState?: MenuDataState | null) {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [selectedDishes, setSelectedDishes] = useState<SelectedDishItem[]>([]);
   const [isMobileSidebarExpanded, setIsMobileSidebarExpanded] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(
+    () => !(initialMenuState && initialMenuState.items && initialMenuState.items.length > 0)
+  );
 
   useEffect(() => {
     setSelectedDishes(getSelectedDishes());
@@ -70,9 +73,20 @@ export function useMenuContentState(initialMenuState?: MenuDataState | null) {
 
   useEffect(() => {
     const unsubscribe = subscribeToFirebaseMenu((updated) => {
-      if (updated && Array.isArray(updated.groups) && updated.items && updated.items.length > 0) {
+      if (updated && Array.isArray(updated.groups)) {
         setMenuState(updated);
+        if (updated.groups.length > 0) {
+          setActiveGroupId((curr) => {
+            const exists = updated.groups.some(
+              (g) => g.id === curr || g.name.toLowerCase() === curr.toLowerCase()
+            );
+            const nextId = exists ? curr : updated.groups[0].id;
+            setOpenGroupIds((prev) => (Object.keys(prev).length > 0 ? prev : { [nextId]: true }));
+            return nextId;
+          });
+        }
       }
+      setIsLoading(false);
     });
     return () => unsubscribe();
   }, []);
@@ -171,7 +185,7 @@ export function useMenuContentState(initialMenuState?: MenuDataState | null) {
   };
 
   return {
-    menuState, activeGroupId, setActiveGroupId, activeSubgroupId, setActiveSubgroupId,
+    menuState, isLoading, activeGroupId, setActiveGroupId, activeSubgroupId, setActiveSubgroupId,
     openGroupIds, setOpenGroupIds, toggleGroupOpen, handleSelectSubgroup,
     activeDietary, setActiveDietary, selectedDish, setSelectedDish, toastMessage,
     selectedDishes, isMobileSidebarExpanded, setIsMobileSidebarExpanded,

@@ -70,13 +70,8 @@ export async function syncWithRMS(): Promise<MenuDataState> {
 export function subscribeToFirebaseMenu(
   onUpdate: (state: MenuDataState) => void
 ): () => void {
-  const cached = getLocalStoredState();
-  if (cached) onUpdate(cached);
-
   let isDestroyed = false;
-  let lastItemFingerprint = cached
-    ? cached.items.map((i) => `${i.id}_${i.price}_${i.isAvailable}`).join("|")
-    : "";
+  let lastItemFingerprint = "";
 
   const fetchFreshMenu = async () => {
     if (typeof window === "undefined" || isDestroyed) return;
@@ -89,9 +84,8 @@ export function subscribeToFirebaseMenu(
           .map((i: MenuItem) => `${i.id}_${i.price}_${i.isAvailable}`)
           .join("|");
 
-        if (fingerprint !== lastItemFingerprint) {
+        if (fingerprint !== lastItemFingerprint || lastItemFingerprint === "") {
           lastItemFingerprint = fingerprint;
-          saveLocalStoredState(json.data);
           onUpdate(json.data);
         }
       }
