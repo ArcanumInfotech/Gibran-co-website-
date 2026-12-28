@@ -1,4 +1,4 @@
-import { getRMSConfig, readDiskCache, writeDiskCache } from "./cache";
+import { getCacheStatus, getRMSConfig, readDiskCache, writeDiskCache } from "./cache";
 import { transformRMSToMenuState } from "./transform";
 import type {
   MenuDataState,
@@ -8,31 +8,52 @@ import type {
   RMSProductsResponse,
 } from "./types";
 
-export async function getRestaurantMenu(): Promise<RMSMenuData> {
+let inflightMenuPromise: Promise<RMSMenuData | null> | null = null;
+
+async function fetchAndCacheRestaurantMenu(): Promise<RMSMenuData | null> {
+  if (inflightMenuPromise) return inflightMenuPromise;
+
   const { baseUrl, apiKey } = getRMSConfig();
   const API_URL = `${baseUrl}/menu`;
 
-  try {
-    const res = await fetch(API_URL, {
-      headers: { "x-api-key": apiKey, Accept: "application/json" },
-      cache: "no-store",
-      signal: AbortSignal.timeout(8000),
-    });
+  inflightMenuPromise = (async () => {
+    try {
+      const res = await fetch(API_URL, {
+        headers: { "x-api-key": apiKey, Accept: "application/json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
 
-    if (res.ok) {
-      const json = await res.json();
-      if (json.data && Array.isArray(json.data.categories)) {
-        writeDiskCache(json.data);
-        return json.data as RMSMenuData;
+      if (res.ok) {
+        const json = await res.json();
+        if (json.data && Array.isArray(json.data.categories)) {
+          writeDiskCache(json.data);
+          return json.data as RMSMenuData;
+        }
       }
+      console.warn(`RMS fetch responded with status ${res.status}. Falling back to cached catalog.`);
+    } catch (err) {
+      console.warn("RMS fetch timeout or error, falling back to cached catalog:", err);
+    } finally {
+      inflightMenuPromise = null;
     }
-    console.warn(`RMS fetch responded with status ${res.status}. Falling back to cached catalog.`);
-  } catch (err) {
-    console.warn("RMS fetch timeout or error, falling back to cached catalog:", err);
+    return null;
+  })();
+
+  return inflightMenuPromise;
+}
+
+export async function getRestaurantMenu(): Promise<RMSMenuData> {
+  const { data: cached, isFresh } = getCacheStatus();
+  if (cached) {
+    if (!isFresh) {
+      void fetchAndCacheRestaurantMenu();
+    }
+    return cached;
   }
 
-  const cached = readDiskCache();
-  if (cached) return cached;
+  const live = await fetchAndCacheRestaurantMenu();
+  if (live) return live;
 
   return {
     brand: { id: 1, code: "GBC", name: "Gibran & Co.", currency: "AED", logo: null },

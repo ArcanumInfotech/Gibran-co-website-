@@ -69,23 +69,6 @@ export function useMenuContentState(initialMenuState?: MenuDataState | null) {
   }, []);
 
   useEffect(() => {
-    fetch("/api/menu")
-      .then((r) => r.json())
-      .then((json) => {
-        if (json.success && json.data && Array.isArray(json.data.groups) && json.data.groups.length > 0) {
-          setMenuState(json.data);
-          setActiveGroupId((curr) => {
-            const exists = json.data.groups.some(
-              (g: MenuGroup) => g.id === curr || g.name.toLowerCase() === curr.toLowerCase()
-            );
-            return exists ? curr : json.data.groups[0].id;
-          });
-        }
-      })
-      .catch((err) => console.warn("Client menu fetch notice:", err));
-  }, []);
-
-  useEffect(() => {
     const unsubscribe = subscribeToFirebaseMenu((updated) => {
       if (updated && Array.isArray(updated.groups) && updated.items && updated.items.length > 0) {
         setMenuState(updated);

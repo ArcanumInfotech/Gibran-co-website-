@@ -101,7 +101,7 @@ export function subscribeToFirebaseMenu(
   };
 
   fetchFreshMenu();
-  const pollTimer = setInterval(fetchFreshMenu, 6000);
+  const pollTimer = setInterval(fetchFreshMenu, 60000);
 
   const handleFocus = () => fetchFreshMenu();
   const handleVisibility = () => {

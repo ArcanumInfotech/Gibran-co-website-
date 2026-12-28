@@ -22,25 +22,39 @@ export function getRMSConfig() {
 }
 
 const CACHE_FILE_PATH = path.join(process.cwd(), ".rms-menu-cache.json");
+const CACHE_TTL_MS = 60_000;
 let memoryCache: RMSMenuData | null = null;
+let memoryCacheUpdatedAt = 0;
 
-export function readDiskCache(): RMSMenuData | null {
+export function getCacheStatus(): { data: RMSMenuData | null; isFresh: boolean } {
+  const now = Date.now();
+  if (memoryCache) {
+    return { data: memoryCache, isFresh: now - memoryCacheUpdatedAt < CACHE_TTL_MS };
+  }
   try {
     if (fs.existsSync(CACHE_FILE_PATH)) {
+      const stat = fs.statSync(CACHE_FILE_PATH);
       const raw = fs.readFileSync(CACHE_FILE_PATH, "utf-8");
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.categories)) {
-        return parsed;
+        memoryCache = parsed;
+        memoryCacheUpdatedAt = stat.mtimeMs;
+        return { data: parsed, isFresh: now - stat.mtimeMs < CACHE_TTL_MS };
       }
     }
   } catch (err) {
     console.warn("Could not read disk cache:", err);
   }
-  return memoryCache;
+  return { data: null, isFresh: false };
+}
+
+export function readDiskCache(): RMSMenuData | null {
+  return getCacheStatus().data;
 }
 
 export function writeDiskCache(data: RMSMenuData) {
   memoryCache = data;
+  memoryCacheUpdatedAt = Date.now();
   try {
     fs.writeFileSync(CACHE_FILE_PATH, JSON.stringify(data, null, 2), "utf-8");
   } catch {
