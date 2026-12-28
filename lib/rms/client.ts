@@ -78,6 +78,7 @@ export async function getRestaurantProducts(params: RMSProductsParams = {}): Pro
   if (params.subgroupId !== undefined) url.searchParams.set("subgroupId", String(params.subgroupId));
   if (params.categoryId !== undefined) url.searchParams.set("categoryId", String(params.categoryId));
   if (params.dietary) url.searchParams.set("dietary", params.dietary);
+  if (params.signature) url.searchParams.set("signature", "true"); // Signature dishes only
   if (params.q) url.searchParams.set("q", params.q);
   if (params.page) url.searchParams.set("page", String(params.page));
   if (params.limit) url.searchParams.set("limit", String(params.limit));

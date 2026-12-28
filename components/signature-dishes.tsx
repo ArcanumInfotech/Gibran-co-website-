@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import type React from "react";
 import { EASE_EDITORIAL, SplitText } from "@/components/motion-primitives";
 import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon } from "@/components/icons";
@@ -97,12 +98,19 @@ export function SignatureDishes() {
           {/* Track */}
           {displayDishes.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#D5C9B3] bg-white/70 p-10 text-center">
-              <p className="font-serif text-xl text-oliveDark">
-                No signature dishes are marked in RMS yet.
+              <p className="font-serif text-xl sm:text-2xl text-oliveDark">
+                Seasonal Signature Creations Coming Soon
               </p>
-              <p className="mt-2 text-xs text-oliveMuted">
-                Mark a dish as Signature (or add items to a Signature category in RMS) to feature them here.
+              <p className="mt-2 mx-auto max-w-md text-xs sm:text-sm text-oliveMuted leading-relaxed">
+                Our chefs are curating our next signature selections. Explore our full Levantine menu in the meantime.
               </p>
+              <Link
+                href="/menu"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#6d7835] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#5b642c]"
+              >
+                <span>Explore Full Menu</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </Link>
             </div>
           ) : (
             <div

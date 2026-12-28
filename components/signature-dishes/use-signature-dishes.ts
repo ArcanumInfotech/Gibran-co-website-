@@ -1,56 +1,51 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { subscribeToFirebaseMenu, type MenuDataState } from "@/lib/firebase-menu";
+import type { RMSItem } from "@/lib/rms/types";
 
 export function useSignatureDishesCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [perView, setPerView] = useState(4);
-  const [menuState, setMenuState] = useState<MenuDataState | null>(null);
+  const [signatureItems, setSignatureItems] = useState<RMSItem[]>([]);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    const unsubscribe = subscribeToFirebaseMenu((updated) => {
-      if (updated && Array.isArray(updated.groups)) {
-        setMenuState(updated);
-      }
-    });
-    return () => unsubscribe();
+    let active = true;
+    fetch("/api/signature-dishes", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json.success && Array.isArray(json.data)) {
+          setSignatureItems(json.data);
+        }
+      })
+      .catch((err) => console.warn("Signature dishes fetch notice:", err));
+    return () => {
+      active = false;
+    };
   }, []);
 
   const displayDishes = useMemo(() => {
-    if (!menuState || !menuState.items || menuState.items.length === 0) {
+    if (!signatureItems || signatureItems.length === 0) {
       return [];
     }
-    const currency = menuState.brand?.currency || "AED";
-    const signatureOnly = menuState.items.filter(
-      (it) =>
-        it.isSignature === true ||
-        it.badge?.toUpperCase().includes("SIGNATURE") ||
-        it.categoryName?.toLowerCase().includes("signature") ||
-        it.subgroupName?.toLowerCase().includes("signature") ||
-        it.name.toLowerCase().includes("signature")
-    );
 
-    const sorted = [...signatureOnly].sort((a, b) => {
-      const orderA =
-        a.dmOrder !== null && a.dmOrder !== undefined ? a.dmOrder : parseInt(a.id, 10) || 999;
-      const orderB =
-        b.dmOrder !== null && b.dmOrder !== undefined ? b.dmOrder : parseInt(b.id, 10) || 999;
+    const sorted = [...signatureItems].sort((a, b) => {
+      const orderA = a.dmOrder !== null && a.dmOrder !== undefined ? a.dmOrder : a.id || 999;
+      const orderB = b.dmOrder !== null && b.dmOrder !== undefined ? b.dmOrder : b.id || 999;
       return orderA - orderB;
     });
 
     return sorted.map((it) => ({
-      id: it.id,
+      id: String(it.id),
       name: it.name,
-      description: it.description || `Freshly prepared ${it.name} made to order.`,
-      price: `${currency} ${Number(it.price).toFixed(2)}`,
-      image: it.image || "",
+      description: it.description || "",
+      price: `AED ${Number(it.price).toFixed(2)}`,
+      image: it.image || it.images?.[0] || "",
       tag: "Signature",
     }));
-  }, [menuState]);
+  }, [signatureItems]);
 
   useEffect(() => {
     const compute = () => {

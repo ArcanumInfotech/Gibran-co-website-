@@ -93,6 +93,7 @@ export interface RMSProductsParams {
   subgroupId?: string | number;
   categoryId?: string | number;
   dietary?: "veg" | "non_veg" | "vegan" | "halal" | "spicy";
+  signature?: boolean;
   q?: string;
   page?: number;
   limit?: number;
